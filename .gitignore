@@ -1,0 +1,26 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Logs
+*.log
+
+# Build artifacts (el APK va en GitHub Releases)
+apk/
+*.apk
+*.aab
+
+# Firmas y secretos
+*.jks
+*.keystore
+.env
+
+# Datos personales
+historial_cerdos.xlsx
+import/cerdos_import.csv

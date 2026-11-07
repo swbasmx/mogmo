@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green_900">#14342B</color>
+    <color name="green_800">#1B4332</color>
+    <color name="green_700">#2D6A4F</color>
+    <color name="green_600">#40916C</color>
+    <color name="green_500">#52796F</color>
+    <color name="green_300">#8FA99A</color>
+    <color name="green_100">#EAF4EE</color>
+    <color name="green_50">#F1F8F4</color>
+    <color name="bg">#F4F9F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#14342B</color>
+    <color name="text_secondary">#52796F</color>
+    <color name="text_muted">#8FA99A</color>
+    <color name="divider">#DCEAE1</color>
+    <color name="danger">#B3261E</color>
+    <color name="danger_bg">#FCEEEE</color>
+    <color name="warning">#B26A00</color>
+    <color name="warning_bg">#FFF4E0</color>
+    <color name="success">#2D6A4F</color>
+    <color name="success_bg">#EAF4EE</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <color name="chart_1">#2D6A4F</color>
+    <color name="chart_2">#74C69D</color>
+    <color name="chart_3">#B7E4C7</color>
+    <color name="chart_4">#D8F3DC</color>
+    <color name="chart_5">#95D5B2</color>
+</resources>

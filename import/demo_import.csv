@@ -1,0 +1,9 @@
+id_externo,cuenta,tipo_cuenta,direccion,icono,categoria,subcategoria,concepto,fecha,monto,cantidad,unidad,nota
+demo-001,Granja demo,INVERSION,,pig,INVERSION,,Compra de 2 cerdos,2026-10-01,2500,2,cerdos,Compra inicial
+demo-002,Granja demo,INVERSION,,pig,GASTO,Alimento,Compra de alimento,2026-10-01,250,20,,
+demo-003,Granja demo,INVERSION,,pig,GASTO,Alimento,Compra de alimento,2026-10-10,250,20,,
+demo-004,Granja demo,INVERSION,,pig,GASTO,Alimento,Compra de alimento,2026-10-18,250,20,,
+demo-005,Granja demo,INVERSION,,pig,GASTO,Alimento,Compra de alimento,2026-10-26,250,20,,
+demo-006,Granja demo,INVERSION,,pig,GASTO_EXTRA,,Medicamentos,2026-10-20,200,,,Imprevisto
+demo-007,Prestamo demo,DEUDA,DEBO,debt,CARGO,,Prestamo personal,2026-10-01,10000,,,Deuda de ejemplo
+demo-008,Prestamo demo,DEUDA,DEBO,debt,ABONO,,Pago parcial,2026-10-15,2500,,,Abono de ejemplo

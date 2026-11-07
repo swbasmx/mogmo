@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Finanzas" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/green_600</item>
+        <item name="colorOnPrimary">@color/green_900</item>
+        <item name="colorPrimaryContainer">@color/green_800</item>
+        <item name="colorOnPrimaryContainer">@color/green_100</item>
+        <item name="colorSecondary">@color/green_300</item>
+        <item name="colorOnSecondary">@color/green_900</item>
+        <item name="colorSecondaryContainer">@color/green_800</item>
+        <item name="colorOnSecondaryContainer">@color/green_100</item>
+        <item name="colorSurface">#10241D</item>
+        <item name="colorOnSurface">#E8F3EC</item>
+        <item name="colorSurfaceVariant">#17332A</item>
+        <item name="colorOnSurfaceVariant">#B8D2C4</item>
+        <item name="colorOutline">#4E7A66</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="android:colorBackground">#0B1A15</item>
+        <item name="android:statusBarColor">#0B1A15</item>
+        <item name="android:navigationBarColor">#0B1A15</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
