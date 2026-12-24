@@ -32,7 +32,7 @@ import com.swbasmx.mogmo.ui.dialog.MovementDialog
 import com.swbasmx.mogmo.ui.investment.InvestmentDetailFragment
 import com.swbasmx.mogmo.ui.savings.SavingsDetailFragment
 import com.swbasmx.mogmo.ui.movements.MovementsFragment
-import com.swbasmx.mogmo.ui.settings.SettingsFragment
+import com.swbasmx.mogmo.ui.settings.ComposeSettingsFragment
 import com.swbasmx.mogmo.util.ThemeManager
 import com.swbasmx.mogmo.widget.SavingsWidgets
 import kotlinx.coroutines.Dispatchers
@@ -114,7 +114,7 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_home -> showRoot(ComposeHomeFragment())
                 R.id.nav_movements -> showRoot(MovementsFragment())
-                R.id.nav_settings -> showRoot(SettingsFragment())
+                R.id.nav_settings -> showRoot(ComposeSettingsFragment())
             }
             true
         }
