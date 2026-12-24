@@ -63,8 +63,8 @@
     <style name="TextAppearance.Mogmo.Label" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:fontFamily">@font/manrope</item>
         <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="TextAppearance.Mogmo.Amount" parent="TextAppearance.Material3.HeadlineMedium">
@@ -97,7 +97,7 @@
 
 
     <style name="Widget.Mogmo.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">16dp</item>
+        <item name="cardCornerRadius">24dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
         <item name="cardBackgroundColor">@color/surface_variant</item>
@@ -105,24 +105,24 @@
 
     <style name="Widget.Mogmo.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:minHeight">56dp</item>
-        <item name="boxBackgroundColor">@color/surface_variant</item>
+        <item name="boxBackgroundColor">@color/surface</item>
         <item name="boxStrokeColor">?attr/colorPrimary</item>
         <item name="boxStrokeWidth">1dp</item>
-        <item name="boxCornerRadiusTopStart">12dp</item>
-        <item name="boxCornerRadiusTopEnd">12dp</item>
-        <item name="boxCornerRadiusBottomStart">12dp</item>
-        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
         <item name="hintTextColor">@color/text_secondary</item>
         <item name="android:textColorHint">@color/text_muted</item>
     </style>
 
     <style name="Widget.Mogmo.Button" parent="Widget.Material3.Button">
-        <item name="cornerRadius">14dp</item>
+        <item name="cornerRadius">22dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Widget.Mogmo.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="cornerRadius">14dp</item>
+        <item name="cornerRadius">22dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
 

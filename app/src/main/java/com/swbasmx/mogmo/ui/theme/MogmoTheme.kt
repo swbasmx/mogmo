@@ -34,15 +34,15 @@ fun MogmoTheme(content: @Composable () -> Unit) {
     val scheme = if (dark) {
         val primary = lerp(accent, Color.White, 0.46f)
         darkColorScheme(
-            primary = primary, onPrimary = Color(0xFF101814),
-            primaryContainer = lerp(accent, Color(0xFF19211E), 0.69f),
-            onPrimaryContainer = Color(0xFFF2F6F3),
-            surface = Color(0xFF121715), onSurface = Color(0xFFF2F4F1),
-            surfaceContainer = Color(0xFF222A26),
-            surfaceContainerLow = Color(0xFF1A211E),
-            surfaceContainerHigh = Color(0xFF2B3530),
-            onSurfaceVariant = Color(0xFFC2CCC4),
-            outlineVariant = Color(0xFF3E4B43)
+            primary = primary, onPrimary = Color(0xFF1C1B1F),
+            primaryContainer = lerp(accent, Color(0xFF211F26), 0.69f),
+            onPrimaryContainer = Color(0xFFF3EDF7),
+            surface = Color(0xFF141218), onSurface = Color(0xFFE6E1E5),
+            surfaceContainer = Color(0xFF211F26),
+            surfaceContainerLow = Color(0xFF1D1B20),
+            surfaceContainerHigh = Color(0xFF2B2930),
+            onSurfaceVariant = Color(0xFFCAC4D0),
+            outlineVariant = Color(0xFF49454F)
         )
     } else {
         val primary = lerp(accent, Color.Black, 0.16f)
@@ -50,12 +50,12 @@ fun MogmoTheme(content: @Composable () -> Unit) {
             primary = primary, onPrimary = Color.White,
             primaryContainer = lerp(accent, Color.White, 0.86f),
             onPrimaryContainer = lerp(accent, Color.Black, 0.58f),
-            surface = Color(0xFFF8FAF7), onSurface = Color(0xFF19231E),
-            surfaceContainer = Color(0xFFFFFFFF),
-            surfaceContainerLow = Color(0xFFF0F4EF),
-            surfaceContainerHigh = Color(0xFFE9F0E9),
-            onSurfaceVariant = Color(0xFF4E6053),
-            outlineVariant = Color(0xFFD5E0D5)
+            surface = Color(0xFFFFFBFE), onSurface = Color(0xFF1C1B1F),
+            surfaceContainer = Color(0xFFF3EDF7),
+            surfaceContainerLow = Color(0xFFF7F2FA),
+            surfaceContainerHigh = Color(0xFFECE6F0),
+            onSurfaceVariant = Color(0xFF49454F),
+            outlineVariant = Color(0xFFCAC4D0)
         )
     }
     val manrope = remember { FontFamily(Font(R.font.manrope)) }

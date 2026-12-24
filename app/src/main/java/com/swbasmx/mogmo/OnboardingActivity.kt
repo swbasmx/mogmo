@@ -118,7 +118,10 @@ class OnboardingActivity : AppCompatActivity() {
             val cell = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(dp(8), dp(10), dp(8), dp(10))
+                minimumHeight = dp(64)
+                contentDescription = "${moneda.codigo} · ${getString(moneda.nombreRes)}"
+                isSelected = selected
+                setPadding(dp(8), dp(12), dp(8), dp(12))
                 background = GradientDrawable().apply {
                     cornerRadius = dp(16).toFloat()
                     setColor(if (selected) Color.WHITE else Color.parseColor("#22FFFFFF"))
@@ -131,15 +134,15 @@ class OnboardingActivity : AppCompatActivity() {
             }
             val code = TextView(this).apply {
                 text = moneda.codigo
-                setTextColor(if (selected) Color.parseColor("#14342B") else Color.WHITE)
+                setTextColor(if (selected) Color.parseColor("#1C1B1F") else Color.WHITE)
                 textSize = 14f
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
                 gravity = Gravity.CENTER
             }
             val name = TextView(this).apply {
                 text = getString(moneda.nombreRes)
-                setTextColor(if (selected) Color.parseColor("#52796F") else Color.parseColor("#CCFFFFFF"))
-                textSize = 10f
+                setTextColor(if (selected) Color.parseColor("#49454F") else Color.parseColor("#E6FFFFFF"))
+                textSize = 13f
                 gravity = Gravity.CENTER
                 maxLines = 2
             }
@@ -160,6 +163,8 @@ class OnboardingActivity : AppCompatActivity() {
         for (accent in Accent.entries) {
             val selected = accent == selectedAccent
             val dot = View(this).apply {
+                contentDescription = accent.key
+                isSelected = selected
                 background = GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setColor(accent.previewColor)
@@ -170,8 +175,8 @@ class OnboardingActivity : AppCompatActivity() {
                     renderColors()
                 }
             }
-            val lp = LinearLayout.LayoutParams(dp(40), dp(40)).apply {
-                marginEnd = dp(10)
+            val lp = LinearLayout.LayoutParams(0, dp(48), 1f).apply {
+                marginEnd = dp(8)
             }
             binding.colorRow.addView(dot, lp)
         }

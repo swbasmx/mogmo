@@ -301,7 +301,7 @@ private fun FinancialHero(totals: TotalesGlobales, count: Int) {
     val shape = RoundedCornerShape(32.dp)
     Column(
         Modifier.fillMaxWidth().background(
-            brush = Brush.linearGradient(listOf(lerp(primary, Color.Black, 0.52f), Color(0xFF12291F))),
+            brush = Brush.linearGradient(listOf(lerp(primary, Color.Black, 0.38f), lerp(primary, Color.Black, 0.68f))),
             shape = shape
         ).padding(26.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)

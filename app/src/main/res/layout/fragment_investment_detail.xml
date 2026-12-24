@@ -69,7 +69,7 @@
                     style="@style/Widget.Mogmo.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="16dp">
+                    app:cardCornerRadius="24dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -92,11 +92,11 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:letterSpacing="0.08"
+                                    android:letterSpacing="0.01"
                                     android:text="@string/total_cost"
-                                    android:textAllCaps="true"
+                                    android:textAllCaps="false"
                                     android:textColor="@color/text_muted"
-                                    android:textSize="10sp"
+                                    android:textSize="14sp"
                                     android:textStyle="bold" />
 
                                 <TextView
@@ -118,7 +118,7 @@
                                     android:layout_marginTop="2dp"
                                     android:text="@string/cost_sub"
                                     android:textColor="@color/text_secondary"
-                                    android:textSize="11sp" />
+                                    android:textSize="14sp" />
                             </LinearLayout>
 
                             <TextView
@@ -131,7 +131,7 @@
                                 android:paddingEnd="10dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="?attr/colorPrimary"
-                                android:textSize="11sp"
+                                android:textSize="13sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -153,7 +153,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:textColor="@color/text_secondary"
-                                android:textSize="10sp" />
+                                android:textSize="13sp" />
 
                             <TextView
                                 android:id="@+id/dashboardLegend2"
@@ -161,7 +161,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:textColor="@color/text_secondary"
-                                android:textSize="10sp" />
+                                android:textSize="13sp" />
 
                             <TextView
                                 android:id="@+id/dashboardLegend3"
@@ -169,7 +169,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:textColor="@color/text_secondary"
-                                android:textSize="10sp" />
+                                android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -187,7 +187,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    app:cardCornerRadius="16dp">
+                    app:cardCornerRadius="24dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -212,7 +212,7 @@
                                     android:layout_height="wrap_content"
                                     android:text="@string/recovered"
                                     android:textColor="@color/text_muted"
-                                    android:textSize="11sp" />
+                                    android:textSize="14sp" />
 
                                 <TextView
                                     android:id="@+id/dashboardRecovered"
@@ -233,7 +233,7 @@
                                 android:paddingEnd="10dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="?attr/colorPrimary"
-                                android:textSize="11sp"
+                                android:textSize="13sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
