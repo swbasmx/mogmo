@@ -15,9 +15,9 @@
         <item name="colorOnTertiaryContainer">#EAF4EE</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorSurfaceVariant">@color/green_50</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorOutline">@color/green_300</item>
+        <item name="colorOutline">@color/outline</item>
         <item name="colorError">@color/danger</item>
         <item name="colorOnError">#690005</item>
         <item name="android:colorBackground">@color/bg</item>
