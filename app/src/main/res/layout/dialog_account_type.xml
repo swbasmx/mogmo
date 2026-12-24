@@ -18,13 +18,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="¿Qué quieres registrar?"
+        android:text="@string/what_to_add"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/debtOption"
-        style="@style/Widget.Finanzas.Button.Outlined"
+        style="@style/Widget.Mogmo.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginTop="20dp"
@@ -40,7 +40,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/investmentOption"
-        style="@style/Widget.Finanzas.Button.Outlined"
+        style="@style/Widget.Mogmo.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginTop="10dp"
@@ -53,4 +53,29 @@
         app:iconGravity="textStart"
         app:iconPadding="12dp"
         app:iconSize="24dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/savingsOption"
+        style="@style/Widget.Mogmo.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="10dp"
+        android:gravity="start|center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:text="@string/savings_goal"
+        android:textSize="16sp"
+        app:icon="@drawable/ic_savings"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconSize="24dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="@string/savings_goal_subtitle"
+        android:textColor="@color/text_muted"
+        android:textSize="11sp" />
 </LinearLayout>

@@ -5,12 +5,16 @@
         android:id="@+id/action_edit"
         android:icon="@drawable/ic_edit"
         android:title="@string/edit_account"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_export"
         android:icon="@drawable/ic_download"
         android:title="@string/export_excel"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_export_csv"
+        android:title="@string/export_section_csv"
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_toggle_incomes"
         android:title="@string/use_incomes"

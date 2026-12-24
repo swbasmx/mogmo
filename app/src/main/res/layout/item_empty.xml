@@ -11,7 +11,7 @@
         android:layout_height="48dp"
         android:contentDescription="@string/no_movements"
         android:src="@drawable/ic_wallet"
-        android:tint="@color/green_300" />
+        android:tint="?attr/colorPrimary" />
 
     <TextView
         android:id="@+id/text"

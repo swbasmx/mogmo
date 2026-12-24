@@ -3,20 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg">
+    android:background="@android:color/transparent">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bg"
+        android:background="@android:color/transparent"
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/bg"
+            android:background="@android:color/transparent"
             app:navigationIcon="@drawable/ic_arrow_back"
             app:titleTextColor="@color/text_primary" />
     </com.google.android.material.appbar.AppBarLayout>
@@ -29,7 +29,7 @@
         android:paddingStart="16dp"
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="96dp"
+        android:paddingBottom="120dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
     <LinearLayout
@@ -43,17 +43,17 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/addChargeButton"
-            style="@style/Widget.Finanzas.Button"
+            style="@style/Widget.Mogmo.Button"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="@string/add_charge"
-            app:backgroundTint="@color/green_700" />
+            app:backgroundTint="?attr/colorPrimary" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/addPaymentButton"
-            style="@style/Widget.Finanzas.Button.Outlined"
+            style="@style/Widget.Mogmo.Button.Outlined"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginStart="6dp"

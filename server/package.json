@@ -1,0 +1,14 @@
+{
+  "name": "mogmo-sync-server",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Mogmo local sync server (SQLite + email OTP)",
+  "scripts": {
+    "start": "node server.mjs",
+    "backup": "node backup.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

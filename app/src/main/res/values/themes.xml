@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Finanzas" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/manrope</item>
         <item name="colorPrimary">@color/green_700</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
         <item name="colorPrimaryContainer">@color/green_100</item>
         <item name="colorOnPrimaryContainer">@color/green_900</item>
         <item name="colorSecondary">@color/green_500</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorSecondaryContainer">@color/green_100</item>
         <item name="colorOnSecondaryContainer">@color/green_800</item>
+        <item name="colorTertiary">#74C69D</item>
+        <item name="colorOnTertiary">#0B1F17</item>
+        <item name="colorTertiaryContainer">#D8F3DC</item>
+        <item name="colorOnTertiaryContainer">#1B4332</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/green_50</item>
@@ -23,37 +28,200 @@
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
-    <style name="TextAppearance.Finanzas.Title" parent="TextAppearance.Material3.HeadlineSmall">
+    <style name="Theme.Mogmo.Onboarding" parent="Theme.Finanzas">
+        <item name="android:statusBarColor">@color/green_900</item>
+        <item name="android:navigationBarColor">@color/green_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="TextAppearance.Mogmo.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.045</item>
+    </style>
+
+    <style name="TextAppearance.Mogmo.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.035</item>
+    </style>
+
+    <style name="TextAppearance.Mogmo.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/manrope</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.Finanzas.Section" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <style name="TextAppearance.Finanzas.Label" parent="TextAppearance.Material3.LabelSmall">
+    <style name="TextAppearance.Mogmo.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/manrope</item>
         <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <style name="TextAppearance.Mogmo.Label" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
-    <style name="Widget.Finanzas.Card" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardCornerRadius">18dp</item>
+    <style name="TextAppearance.Mogmo.Amount" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.04</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.Mogmo.AmountLarge" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.055</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.Mogmo.AmountSmall" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+
+
+
+
+
+
+    <style name="Widget.Mogmo.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">16dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/divider</item>
-        <item name="strokeWidth">1dp</item>
-        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardBackgroundColor">@color/surface_variant</item>
     </style>
 
-    <style name="Widget.Finanzas.Button" parent="Widget.Material3.Button">
+    <style name="Widget.Mogmo.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:minHeight">56dp</item>
+        <item name="boxBackgroundColor">@color/surface_variant</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="hintTextColor">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+    </style>
+
+    <style name="Widget.Mogmo.Button" parent="Widget.Material3.Button">
         <item name="cornerRadius">14dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
-    <style name="Widget.Finanzas.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+    <style name="Widget.Mogmo.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="cornerRadius">14dp</item>
         <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="ThemeOverlay.Mogmo.Green" parent="">
+        <item name="colorPrimary">@color/accent_green</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_green_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_green_on_container</item>
+        <item name="colorSecondary">@color/green_500</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/green_100</item>
+        <item name="colorOnSecondaryContainer">@color/green_800</item>
+        <item name="colorTertiary">#74C69D</item>
+        <item name="colorOnTertiary">#0B1F17</item>
+        <item name="colorTertiaryContainer">#D8F3DC</item>
+        <item name="colorOnTertiaryContainer">#1B4332</item>
+    </style>
+
+    <style name="ThemeOverlay.Mogmo.Blue" parent="">
+        <item name="colorPrimary">@color/accent_blue</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_blue_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_blue_on_container</item>
+        <item name="colorSecondary">#3B82F6</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">#E1EBFF</item>
+        <item name="colorOnSecondaryContainer">#0B2A6B</item>
+        <item name="colorTertiary">#60A5FA</item>
+        <item name="colorOnTertiary">#0B2E45</item>
+        <item name="colorTertiaryContainer">#E3F2FB</item>
+        <item name="colorOnTertiaryContainer">#0B2E45</item>
+    </style>
+
+    <style name="ThemeOverlay.Mogmo.Purple" parent="">
+        <item name="colorPrimary">@color/accent_purple</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_purple_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_purple_on_container</item>
+        <item name="colorSecondary">#A78BFA</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">#EFE7FF</item>
+        <item name="colorOnSecondaryContainer">#2B0B66</item>
+        <item name="colorTertiary">#C4B5FD</item>
+        <item name="colorOnTertiary">#2E1B47</item>
+        <item name="colorTertiaryContainer">#F1E9FA</item>
+        <item name="colorOnTertiaryContainer">#2E1B47</item>
+    </style>
+
+    <style name="ThemeOverlay.Mogmo.Orange" parent="">
+        <item name="colorPrimary">@color/accent_orange</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_orange_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_orange_on_container</item>
+        <item name="colorSecondary">#D9772F</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">#FBE3D3</item>
+        <item name="colorOnSecondaryContainer">#4A1D05</item>
+        <item name="colorTertiary">#F4A261</item>
+        <item name="colorOnTertiary">#4A1D05</item>
+        <item name="colorTertiaryContainer">#FFF0E5</item>
+        <item name="colorOnTertiaryContainer">#4A1D05</item>
+    </style>
+
+    <style name="ThemeOverlay.Mogmo.Red" parent="">
+        <item name="colorPrimary">@color/accent_red</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_red_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_red_on_container</item>
+        <item name="colorSecondary">#C65B5B</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">#F8DDE0</item>
+        <item name="colorOnSecondaryContainer">#4A0F16</item>
+        <item name="colorTertiary">#E5989B</item>
+        <item name="colorOnTertiary">#4A0F16</item>
+        <item name="colorTertiaryContainer">#FCEBEC</item>
+        <item name="colorOnTertiaryContainer">#4A0F16</item>
+    </style>
+
+    <style name="ThemeOverlay.Mogmo.Teal" parent="">
+        <item name="colorPrimary">@color/accent_teal</item>
+        <item name="colorOnPrimary">@color/accent_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_teal_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_teal_on_container</item>
+        <item name="colorSecondary">#2A9D8F</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">#D4F1EE</item>
+        <item name="colorOnSecondaryContainer">#053B37</item>
+        <item name="colorTertiary">#76C7C0</item>
+        <item name="colorOnTertiary">#053B37</item>
+        <item name="colorTertiaryContainer">#E5F7F5</item>
+        <item name="colorOnTertiaryContainer">#053B37</item>
+    </style>
+
+    <style name="Widget.Mogmo.WidgetText" parent="">
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Widget.Mogmo.WidgetAmount" parent="Widget.Mogmo.WidgetText">
+        <item name="android:fontFeatureSettings">tnum</item>
     </style>
 </resources>

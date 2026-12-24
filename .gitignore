@@ -24,3 +24,8 @@ apk/
 # Datos personales
 historial_cerdos.xlsx
 import/cerdos_import.csv
+
+keystore.properties
+
+# Generated development TLS certificate (public half is copied into debug resources)
+app/src/debug/res/raw/mogmo_dev_cert.pem

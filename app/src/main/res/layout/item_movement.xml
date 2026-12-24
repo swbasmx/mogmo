@@ -2,13 +2,13 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card"
-    style="@style/Widget.Finanzas.Card"
+    style="@style/Widget.Mogmo.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="6dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="14dp">
+    app:cardCornerRadius="18dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -36,9 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.Mogmo.AmountSmall"
             app:layout_constraintEnd_toStartOf="@id/menu"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -63,7 +61,7 @@
             android:paddingTop="2dp"
             android:paddingEnd="8dp"
             android:paddingBottom="2dp"
-            android:textColor="@color/green_700"
+            android:textColor="?attr/colorPrimary"
             android:textSize="10sp"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
@@ -85,8 +83,8 @@
 
         <ImageButton
             android:id="@+id/menu"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/menu_more"
             android:padding="7dp"

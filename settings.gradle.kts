@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Finanzas"
+rootProject.name = "Mogmo"
 include(":app")

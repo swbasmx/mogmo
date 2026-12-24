@@ -1,71 +1,90 @@
-# Finanzas — Control de deudas e inversiones
+# Mogmo — Control de deudas, inversiones y metas de ahorro
 
-App Android para llevar el registro de **deudas** e **inversiones** en pesos mexicanos (MXN). Funciona sin conexión y guarda todo en el teléfono.
+App Android para llevar tus cuentas de **deuda**, **inversión** y **meta de ahorro**.
+Funciona local-first: guarda primero en SQLite del teléfono y, si activas la
+sincronización, respalda snapshots versionados en el servidor.
 
-> Borrador v1.0. Próximamente: idioma español/inglés, modo claro/oscuro y color principal personalizable.
+## Funciones
 
-## Capturas
+- **Deudas:** deuda nueva, pagos, saldo pendiente y porcentaje pagado.
+- **Inversiones:** inversión, gastos, gastos extra, ingresos opcionales, ROI y gráficas.
+- **Metas de ahorro:** objetivo, fecha límite, aportes, retiros y progreso.
+- **Movimientos:** fecha, concepto, subcategoría, monto y nota.
+- **Imagen o icono por cuenta:** galería, cámara, más de 20 iconos y vista grande.
+- **Excel por cuenta:** exportación `.xlsx`.
+- **Importación CSV:** deudas e inversiones.
+- **Temas:** claro/oscuro, acentos y español/inglés.
+- **Sincronización opcional:** registro solo con correo, código OTP y snapshots
+  versionados. La app sigue funcionando sin conexión.
 
-| Inicio | Inversión | Duración del alimento |
-|---|---|---|
-| ![Inicio](docs/screenshots/home.png) | ![Inversión](docs/screenshots/inversion.png) | ![Duración](docs/screenshots/duracion.png) |
+## Sincronización local
 
-## ¿Qué hace?
+El servidor de desarrollo está en `server/` y usa Node.js + SQLite:
 
-- **Deudas:** registra cargos y abonos, consulta el saldo y el porcentaje pagado.
-- **Inversiones:** separa la inversión total, los gastos y los gastos extra.
-- **Ganancias opcionales:** si activas los ingresos, calcula utilidad, ROI y porcentaje recuperado.
-- **Historial:** cada movimiento tiene fecha, concepto, monto y nota.
-- **Gráficas:** distribución del costo, gastos por mes y duración entre compras.
-- **Excel por cuenta:** exporta cada deuda o inversión a un archivo `.xlsx`.
-- **Importación CSV:** carga datos desde una plantilla sencilla.
-- **100% local:** no necesita internet ni cuenta.
-
-## Cómo se usa
-
-1. Toca **+** y elige **Deuda** o **Inversión**.
-2. Ponle nombre e icono.
-3. En una deuda usa **+ Cargo** para aumentar el saldo y **− Abono** para reducirlo.
-4. En una inversión agrega la inversión total, los gastos y los gastos extra.
-5. Si quieres ver rentabilidad, activa **Manejar ingresos** desde el menú de la cuenta.
-6. Desde el menú de cada cuenta puedes **exportar a Excel**.
-
-## Importar datos
-
-El formato es un CSV con estas columnas:
-
-```csv
-id_externo,cuenta,tipo_cuenta,direccion,icono,categoria,subcategoria,concepto,fecha,monto,cantidad,unidad,nota
+```bash
+bash server/start-local.sh
 ```
 
-- `tipo_cuenta`: `INVERSION` o `DEUDA`
-- `direccion`: `DEBO` o `ME_DEBEN` (solo deudas)
-- `categoria`:
-  - Inversión: `INVERSION`, `GASTO`, `GASTO_EXTRA`, `INGRESO`
-  - Deuda: `CARGO`, `ABONO`
-- `fecha`: `AAAA-MM-DD`
-- `monto`: número positivo, sin símbolo de moneda
+El script genera un certificado HTTPS local y copia su parte pública a los
+recursos de la variante debug. Hazlo **antes** de compilar la APK debug. El
+certificado de cada máquina es distinto; la APK generada en GitHub Actions
+confía en el certificado generado por ese job, no en el de tu PC. Para probar
+la sincronización con tu servidor local, compila la APK debug después de
+generar el certificado en tu propia máquina.
 
-En la app: **menú ⋮ → Importar datos → Seleccionar CSV**. También puedes descargar una plantilla vacía desde ahí.
+Para un teléfono físico:
 
-Archivo de ejemplo: [`import/demo_import.csv`](import/demo_import.csv).
+```bash
+adb reverse tcp:8787 tcp:8787
+```
 
-## Instalación
+La app debug apunta a `https://127.0.0.1:8787` y confía en el certificado de
+desarrollo. El código OTP se muestra en la consola del servidor y en la app en
+modo desarrollo.
 
-1. Descarga el APK desde [Releases](https://github.com/swbasmx/finanzas-app/releases/latest).
-2. En el teléfono, permite instalar apps de origen desconocido.
-3. Abre el APK e instala.
+### Datos y respaldo
 
-Requiere **Android 9 o superior**.
+- SQLite local en `finanzas.db` (versión 3).
+- Snapshots JSON con revisión e historial en el servidor.
+- Las imágenes se incluyen como base64 dentro del snapshot.
+- Backup SQLite con `server/backup.mjs`.
+- Si el servidor está caído, los cambios quedan en local y se reintentan.
+- Si dos dispositivos cambian los datos al mismo tiempo, se detecta el
+  conflicto y no se sobrescribe el otro respaldo; todavía no hay mezcla
+  automática de cambios.
+- `allowBackup=false`: no se suben datos por Auto Backup de Android.
+
+### Vercel
+
+Vercel no conserva un archivo SQLite entre invocaciones. Para producción hay que
+usar **Turso/libSQL** o un VPS con disco persistente y Litestream. El servidor
+local actual sirve como referencia y para pruebas.
+
+## Requisitos
+
+- Android 9 o superior.
+- Para compilar: JDK 17.
+- Para el servidor: Node.js 22 o superior.
+
+## Compilación en GitHub Actions
+
+El workflow `.github/workflows/android.yml` ejecuta las pruebas unitarias,
+compila las pruebas instrumentadas (sin ejecutarlas en un emulador) y publica
+`mogmo-debug-apk` en los artefactos de cada ejecución. Se puede iniciar desde
+la pestaña **Actions** del repositorio. Es una APK **debug**, no una versión
+firmada para distribución. El servidor local de sincronización es opcional y
+no forma parte de esta compilación.
+
+La pantalla de inicio ya usa Jetpack Compose y Material 3 Expressive. El resto
+de pantallas sigue en XML mientras se migra de forma gradual para conservar
+los datos y las funciones existentes.
 
 ## Privacidad
 
-Los datos se guardan únicamente en el teléfono. La app no pide cuenta, no envía información y no necesita internet.
-
-## Tecnología
-
-Android nativo con Kotlin, interfaz XML y base de datos local SQLite. Sin servicios en la nube.
+Los datos se guardan en el teléfono. La sincronización es opcional y usa HTTPS.
+No hay analytics, publicidad ni permisos de contactos, ubicación o cámara en
+segundo plano. La cámara se usa solo para la foto de una cuenta.
 
 ## Estado
 
-Versión **1.0** (borrador). Las capturas usan datos de ejemplo/borrador.
+Versión **1.1.0**. Rediseño Material 3, metas de ahorro y sincronización local.
