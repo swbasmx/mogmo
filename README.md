@@ -64,6 +64,7 @@ local actual sirve como referencia y para pruebas.
 
 - Android 9 o superior.
 - Para compilar: JDK 17.
+- Android SDK 37 y Gradle 9.3.1 (el wrapper descarga Gradle automáticamente).
 - Para el servidor: Node.js 22 o superior.
 
 ## Compilación en GitHub Actions

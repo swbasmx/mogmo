@@ -11,13 +11,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.compose.foundation.background
+import android.widget.ImageView
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,6 +35,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialExpressiveTheme
@@ -59,6 +62,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -77,19 +81,23 @@ import com.swbasmx.mogmo.data.AppSettings
 import com.swbasmx.mogmo.model.Accent
 import com.swbasmx.mogmo.model.Cuenta
 import com.swbasmx.mogmo.model.CuentaTipo
+import com.swbasmx.mogmo.model.Categoria
 import com.swbasmx.mogmo.model.Resumen
 import com.swbasmx.mogmo.model.TotalesGlobales
 import com.swbasmx.mogmo.ui.dialog.AccountDialog
 import com.swbasmx.mogmo.ui.dialog.MonthlyReportFragment
 import com.swbasmx.mogmo.util.Labels
+import com.swbasmx.mogmo.util.AccountAvatar
 import com.swbasmx.mogmo.util.Money
+import com.swbasmx.mogmo.util.Dates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private data class HomeData(
     val totals: TotalesGlobales,
-    val accounts: List<Pair<Cuenta, Resumen>>
+    val accounts: List<Pair<Cuenta, Resumen>>,
+    val monthlySpending: List<Pair<String, Long>>
 )
 
 class ComposeHomeFragment : Fragment() {
@@ -97,6 +105,7 @@ class ComposeHomeFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View =
         ComposeView(requireContext()).apply {
+            consumeWindowInsets = false
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 MogmoTheme {
@@ -144,7 +153,13 @@ class ComposeHomeFragment : Fragment() {
                 val accounts = main.repositorio.listarCuentas()
                 HomeData(
                     main.repositorio.totalesGlobales(),
-                    accounts.map { it to main.repositorio.resumen(it.id) }
+                    accounts.map { it to main.repositorio.resumen(it.id) },
+                    accounts.flatMap { main.repositorio.listarMovimientos(it.id) }
+                        .filter { it.categoria in setOf(Categoria.INVERSION, Categoria.GASTO, Categoria.GASTO_EXTRA) }
+                        .groupBy { Dates.yearMonth(it.fecha) }
+                        .mapValues { (_, movements) -> movements.sumOf { it.montoCentavos } }
+                        .toList().sortedBy { it.first }.takeLast(6)
+                        .map { (month, total) -> Dates.monthLabel(month.atDay(1).toEpochDay()) to total }
                 )
             }
             data = loaded
@@ -229,8 +244,10 @@ private fun HomeScreen(
     var actionsOpen by remember { mutableStateOf(false) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             LargeFlexibleTopAppBar(
+                windowInsets = WindowInsets(0, 0, 0, 0),
                 title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
                 subtitle = { Text(stringResource(R.string.onboarding_note)) },
                 actions = {
@@ -271,6 +288,9 @@ private fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item { FinancialHero(data.totals, data.accounts.size) }
+                if (data.monthlySpending.isNotEmpty()) {
+                    item { MonthlySpending(data.monthlySpending) }
+                }
                 if (data.accounts.isEmpty()) {
                     item {
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
@@ -358,6 +378,28 @@ private fun HeroMetric(label: String, value: String, modifier: Modifier) {
 }
 
 @Composable
+private fun MonthlySpending(bars: List<Pair<String, Long>>) {
+    val max = bars.maxOf { it.second }.coerceAtLeast(1L)
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(R.string.report_last_six), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
+                bars.forEach { (month, total) ->
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Surface(
+                            Modifier.fillMaxWidth().height((12f + (total.toFloat() / max * 78f)).dp),
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = if (total == max) 1f else 0.55f)
+                        ) {}
+                        Text(month, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun AccountCard(
     account: Cuenta,
     summary: Resumen,
@@ -384,16 +426,19 @@ private fun AccountCard(
     Card(onClick = { open(account) }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Box(
-                    Modifier.size(48.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(18.dp)),
-                    contentAlignment = Alignment.Center
-                ) { Text(account.nombre.take(1).uppercase(), color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold) }
+                androidx.compose.ui.viewinterop.AndroidView(
+                    factory = { ImageView(it) },
+                    update = { AccountAvatar.load(it, account) },
+                    modifier = Modifier.size(48.dp)
+                )
                 Column(Modifier.weight(1f)) {
                     Text(account.nombre, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(description, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 Box {
-                    TextButton(onClick = { menuOpen = true }) { Text("⋮", fontSize = 22.sp) }
+                    IconButton(onClick = { menuOpen = true }) {
+                        Icon(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.menu_more))
+                    }
                     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                         val actions = listOfNotNull(
                             R.string.edit_account to edit,
