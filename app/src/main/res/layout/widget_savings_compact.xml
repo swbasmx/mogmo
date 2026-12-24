@@ -39,7 +39,7 @@
             android:id="@+id/widget_percent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#0F7B5B"
+            android:textColor="@color/accent_green"
             android:textSize="9sp"
             android:textStyle="bold"
             android:visibility="gone" />

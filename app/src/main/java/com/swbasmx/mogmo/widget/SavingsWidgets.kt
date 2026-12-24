@@ -372,28 +372,25 @@ object SavingsWidgets {
         val themed = context.createConfigurationContext(config)
         val accent = Accent.fromKey(AppSettings.prefs.accent)
         val accentRes = when (accent) {
-            Accent.GREEN -> R.color.accent_green
+            Accent.INK -> R.color.accent_green
             Accent.BLUE -> R.color.accent_blue
             Accent.PURPLE -> R.color.accent_purple
             Accent.ORANGE -> R.color.accent_orange
             Accent.RED -> R.color.accent_red
-            Accent.TEAL -> R.color.accent_teal
         }
         val containerRes = when (accent) {
-            Accent.GREEN -> R.color.accent_green_container
+            Accent.INK -> R.color.accent_green_container
             Accent.BLUE -> R.color.accent_blue_container
             Accent.PURPLE -> R.color.accent_purple_container
             Accent.ORANGE -> R.color.accent_orange_container
             Accent.RED -> R.color.accent_red_container
-            Accent.TEAL -> R.color.accent_teal_container
         }
         val onContainerRes = when (accent) {
-            Accent.GREEN -> R.color.accent_green_on_container
+            Accent.INK -> R.color.accent_green_on_container
             Accent.BLUE -> R.color.accent_blue_on_container
             Accent.PURPLE -> R.color.accent_purple_on_container
             Accent.ORANGE -> R.color.accent_orange_on_container
             Accent.RED -> R.color.accent_red_on_container
-            Accent.TEAL -> R.color.accent_teal_on_container
         }
         val transparent = AppSettings.prefs.widgetTransparent
         val backgroundRes = when {

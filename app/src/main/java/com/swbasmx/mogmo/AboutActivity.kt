@@ -113,7 +113,7 @@ private fun AboutScreen(version: String, onBack: () -> Unit, onOpenGithub: () ->
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Image(
-                            painterResource(R.drawable.logo_mogmo_mark),
+                            painterResource(R.drawable.ic_mogmo_mark_flat),
                             contentDescription = stringResource(R.string.app_name),
                             modifier = Modifier.size(80.dp)
                         )

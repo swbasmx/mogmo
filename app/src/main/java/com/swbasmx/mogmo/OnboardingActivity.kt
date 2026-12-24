@@ -28,7 +28,7 @@ class OnboardingActivity : AppCompatActivity() {
     private var selectedLanguage = "system"
     private var selectedCurrency = Moneda.MXN
     private var selectedTheme = "system"
-    private var selectedAccent = Accent.GREEN
+    private var selectedAccent = Accent.INK
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeManager.applyAccent(this)
@@ -187,7 +187,7 @@ class OnboardingActivity : AppCompatActivity() {
         AppSettings.setIdioma("system")
         AppSettings.setMoneda("MXN")
         AppSettings.setTema("system")
-        AppSettings.setAccent("green")
+        AppSettings.setAccent("ink")
         startMain()
     }
 

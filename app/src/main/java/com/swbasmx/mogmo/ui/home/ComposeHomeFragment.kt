@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,11 +35,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
@@ -52,9 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -75,6 +72,7 @@ import com.swbasmx.mogmo.model.CuentaTipo
 import com.swbasmx.mogmo.model.Categoria
 import com.swbasmx.mogmo.model.Resumen
 import com.swbasmx.mogmo.model.TotalesGlobales
+import com.swbasmx.mogmo.model.MovimientoGlobal
 import com.swbasmx.mogmo.ui.dialog.AccountDialog
 import com.swbasmx.mogmo.ui.dialog.MonthlyReportFragment
 import com.swbasmx.mogmo.ui.theme.MogmoTheme
@@ -89,7 +87,8 @@ import kotlinx.coroutines.withContext
 private data class HomeData(
     val totals: TotalesGlobales,
     val accounts: List<Pair<Cuenta, Resumen>>,
-    val monthlySpending: List<Pair<String, Long>>
+    val monthlySpending: List<Pair<String, Long>>,
+    val recentMovements: List<MovimientoGlobal>
 )
 
 class ComposeHomeFragment : Fragment() {
@@ -116,6 +115,7 @@ class ComposeHomeFragment : Fragment() {
                         exportExcel = { (requireActivity() as MainActivity).exportAccount(it) },
                         exportAll = { (requireActivity() as MainActivity).exportCsv() },
                         importCsv = { (requireActivity() as MainActivity).showImportDialog() },
+                        openMovements = { (requireActivity() as MainActivity).showMovements() },
                         monthlyReport = { MonthlyReportFragment().show(parentFragmentManager, "monthly_report") }
                     )
                 }
@@ -151,7 +151,8 @@ class ComposeHomeFragment : Fragment() {
                         .groupBy { Dates.yearMonth(it.fecha) }
                         .mapValues { (_, movements) -> movements.sumOf { it.montoCentavos } }
                         .toList().sortedBy { it.first }.takeLast(6)
-                        .map { (month, total) -> Dates.monthLabel(month.atDay(1).toEpochDay()) to total }
+                        .map { (month, total) -> Dates.monthLabel(month.atDay(1).toEpochDay()) to total },
+                    main.repositorio.listarTodosMovimientos().take(3)
                 )
             }
             data = loaded
@@ -187,6 +188,7 @@ private fun HomeScreen(
     exportExcel: (Cuenta) -> Unit,
     exportAll: () -> Unit,
     importCsv: () -> Unit,
+    openMovements: () -> Unit,
     monthlyReport: () -> Unit
 ) {
     var addOpen by remember { mutableStateOf(false) }
@@ -195,37 +197,28 @@ private fun HomeScreen(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeFlexibleTopAppBar(
-                windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.ExtraBold) },
-                subtitle = { Text(stringResource(R.string.home_hero_label)) },
-                actions = {
-                    Box {
-                        IconButton(onClick = { actionsOpen = true }) {
-                            Icon(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.menu_more))
-                        }
-                        DropdownMenu(expanded = actionsOpen, onDismissRequest = { actionsOpen = false }) {
-                            listOf(
-                                R.string.monthly_close to monthlyReport,
-                                R.string.export_all_csv to exportAll,
-                                R.string.import_data to importCsv
-                            ).forEach { (label, action) ->
-                                DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = {
-                                    actionsOpen = false
-                                    action()
-                                })
-                            }
+            Row(Modifier.fillMaxWidth().height(64.dp).padding(start = 24.dp, end = 16.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_mogmo_mark_flat), contentDescription = null,
+                    tint = Color.Unspecified, modifier = Modifier.size(32.dp))
+                Text(stringResource(R.string.app_name), modifier = Modifier.padding(start = 10.dp).weight(1f),
+                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+                Box {
+                    IconButton(onClick = { actionsOpen = true }) {
+                        Icon(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.menu_more))
+                    }
+                    DropdownMenu(expanded = actionsOpen, onDismissRequest = { actionsOpen = false }) {
+                        listOf(R.string.monthly_close to monthlyReport,
+                            R.string.export_all_csv to exportAll,
+                            R.string.import_data to importCsv).forEach { (label, action) ->
+                            DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = {
+                                actionsOpen = false
+                                action()
+                            })
                         }
                     }
                 }
-            )
-        },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { addOpen = true },
-                text = { Text(stringResource(R.string.add), fontWeight = FontWeight.Bold) },
-                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) }
-            )
+            }
         }
     ) { insets ->
         if (data == null) {
@@ -235,42 +228,35 @@ private fun HomeScreen(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(insets),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, bottom = 110.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 24.dp, end = 24.dp, bottom = 32.dp)
             ) {
-                item { FinancialHero(data.totals, data.accounts.size) }
-                item { SnapshotMetrics(data.totals) }
-                if (data.monthlySpending.isNotEmpty()) {
-                    item { MonthlySpending(data.monthlySpending) }
-                }
+                item { FinancialOverview(data.totals, data.accounts.size) }
                 if (data.accounts.isEmpty()) {
                     item {
-                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-                            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Text(stringResource(R.string.empty_home_title), style = MaterialTheme.typography.headlineSmall)
-                                Text(stringResource(R.string.empty_home_sub))
-                                Button(onClick = { addOpen = true }) { Text(stringResource(R.string.empty_home_cta)) }
-                            }
+                        Column(Modifier.fillMaxWidth().padding(vertical = 20.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(stringResource(R.string.empty_home_title), style = MaterialTheme.typography.headlineSmall)
+                            Text(stringResource(R.string.empty_home_sub))
+                            Button(onClick = { addOpen = true }) { Text(stringResource(R.string.empty_home_cta)) }
                         }
                     }
                 }
-                listOf(
-                    CuentaTipo.DEUDA to R.string.debts,
-                    CuentaTipo.AHORRO to R.string.savings_goals,
-                    CuentaTipo.INVERSION to R.string.investments
-                ).forEach { (type, title) ->
-                    val group = data.accounts.filter { it.first.tipo == type }
-                    if (group.isNotEmpty()) {
-                        item {
-                            Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(stringResource(title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                Text("${group.size}", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
-                            }
-                        }
-                        items(group, key = { it.first.id }) { (account, summary) ->
-                            AccountCard(account, summary, openAccount, editAccount, deleteAccount, exportCsv, exportExcel)
-                        }
+                if (data.accounts.isNotEmpty()) {
+                    item { SectionHeading(R.string.home_accounts, R.string.home_add_account) { addOpen = true } }
+                    items(data.accounts, key = { "account_${it.first.id}" }) { (account, summary) ->
+                        AccountRow(account, summary, openAccount, editAccount, deleteAccount, exportCsv, exportExcel)
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
+                }
+                if (data.recentMovements.isNotEmpty()) {
+                    item { SectionHeading(R.string.home_activity, R.string.home_see_movements, openMovements) }
+                    items(data.recentMovements, key = { "recent_${it.movimiento.id}" }) { movement ->
+                        RecentMovementRow(movement, openMovements)
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    }
+                }
+                if (data.monthlySpending.isNotEmpty()) {
+                    item { MonthlySpending(data.monthlySpending) }
                 }
             }
         }
@@ -287,7 +273,7 @@ private fun HomeScreen(
                                 createAccount(type)
                             },
                             color = MaterialTheme.colorScheme.surfaceContainer,
-                            shape = RoundedCornerShape(22.dp)
+                             shape = RoundedCornerShape(12.dp)
                         ) { Text(stringResource(label), Modifier.padding(20.dp), style = MaterialTheme.typography.titleMedium) }
                     }
             }
@@ -296,77 +282,99 @@ private fun HomeScreen(
 }
 
 @Composable
-private fun FinancialHero(totals: TotalesGlobales, count: Int) {
-    val primary = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(32.dp)
-    Column(
-        Modifier.fillMaxWidth().background(
-            brush = Brush.linearGradient(listOf(lerp(primary, Color.Black, 0.38f), lerp(primary, Color.Black, 0.68f))),
-            shape = shape
-        ).padding(26.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Text(stringResource(R.string.home_hero_label), style = MaterialTheme.typography.titleSmall,
-            color = Color(0xFFD8EEE0))
+private fun FinancialOverview(totals: TotalesGlobales, count: Int) {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(Modifier.fillMaxWidth()) {
+    Text(stringResource(R.string.home_overview), modifier = Modifier.padding(top = 22.dp),
+        style = MaterialTheme.typography.labelMedium, color = muted, fontWeight = FontWeight.Bold)
+    Text(stringResource(R.string.home_your_money), modifier = Modifier.padding(top = 5.dp),
+        style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+    Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.home_net_worth), style = MaterialTheme.typography.bodyMedium, color = muted)
         Text(Money.format(totals.patrimonio), style = MaterialTheme.typography.displaySmall,
-            fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1,
-            overflow = TextOverflow.Ellipsis)
-        Text(stringResource(R.string.home_hero_accounts, count), style = MaterialTheme.typography.bodyMedium,
-            color = Color(0xFFD8EEE0))
-        Spacer(Modifier.height(4.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            HeroMetric(stringResource(R.string.total_debt), Money.format(totals.deuda), Modifier.weight(1f))
-            HeroMetric(stringResource(R.string.preview_saved), Money.format(totals.ahorrado), Modifier.weight(1f))
-        }
+            fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.home_account_total, count), style = MaterialTheme.typography.bodySmall,
+            color = muted)
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    Row(Modifier.fillMaxWidth().padding(vertical = 19.dp), verticalAlignment = Alignment.CenterVertically) {
+        OverviewMetric(R.string.total_debt, totals.deuda, Modifier.weight(1f))
+        Box(Modifier.size(width = 1.dp, height = 50.dp)
+            .background(MaterialTheme.colorScheme.outlineVariant))
+        OverviewMetric(R.string.preview_saved, totals.ahorrado,
+            Modifier.weight(1f).padding(start = 18.dp))
+    }
+    if (totals.porCobrar != 0L || totals.invertido != 0L) {
+        Text("${stringResource(R.string.receivable)} ${Money.format(totals.porCobrar)}  ·  " +
+            "${stringResource(R.string.invested)} ${Money.format(totals.invertido)}",
+            style = MaterialTheme.typography.bodySmall, color = muted,
+            maxLines = 2, modifier = Modifier.padding(bottom = 12.dp))
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
 
 @Composable
-private fun HeroMetric(label: String, value: String, modifier: Modifier) {
+private fun OverviewMetric(label: Int, value: Long, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = Color(0xFFD8EEE0))
-        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-            color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-private fun SnapshotMetrics(totals: TotalesGlobales) {
-    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
-        Row(Modifier.fillMaxWidth().padding(18.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-            SnapshotMetric(stringResource(R.string.receivable), Money.format(totals.porCobrar), Modifier.weight(1f))
-            SnapshotMetric(stringResource(R.string.invested), Money.format(totals.invertido), Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun SnapshotMetric(label: String, value: String, modifier: Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium,
+        Text(stringResource(label), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-            maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(Money.format(value), style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun SectionHeading(title: Int, action: Int, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        TextButton(onClick = onClick) { Text(stringResource(action), style = MaterialTheme.typography.labelLarge) }
+    }
+}
+
+@Composable
+private fun RecentMovementRow(item: MovimientoGlobal, openMovements: () -> Unit) {
+    val movement = item.movimiento
+    val sign = if (movement.categoria in setOf(Categoria.INGRESO, Categoria.CARGO, Categoria.APORTE)) "+" else "−"
+    Surface(onClick = openMovements, color = Color.Transparent, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = RoundedCornerShape(12.dp)) {
+                Icon(painterResource(R.drawable.ic_list), contentDescription = null,
+                    modifier = Modifier.padding(10.dp).size(20.dp))
+            }
+            Column(Modifier.weight(1f)) {
+                Text(movement.concepto, style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(item.cuentaNombre, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis)
+            }
+            Text("$sign${Money.format(movement.montoCentavos)}", style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 122.dp))
+        }
     }
 }
 
 @Composable
 private fun MonthlySpending(bars: List<Pair<String, Long>>) {
     val max = bars.maxOf { it.second }.coerceAtLeast(1L)
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(24.dp)) {
-        Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(R.string.report_last_six), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
-                bars.forEach { (month, total) ->
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Surface(
-                            Modifier.fillMaxWidth().height((12f + (total.toFloat() / max * 78f)).dp),
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.primary.copy(alpha = if (total == max) 1f else 0.55f)
-                        ) {}
-                        Text(month, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
+    Column(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Text(stringResource(R.string.home_spending), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
+            bars.forEach { (month, total) ->
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(
+                        Modifier.fillMaxWidth().height((12f + (total.toFloat() / max * 78f)).dp),
+                        shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp),
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = if (total == max) 1f else 0.55f)
+                    ) {}
+                    Text(month, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -374,7 +382,7 @@ private fun MonthlySpending(bars: List<Pair<String, Long>>) {
 }
 
 @Composable
-private fun AccountCard(
+private fun AccountRow(
     account: Cuenta,
     summary: Resumen,
     open: (Cuenta) -> Unit,
@@ -397,51 +405,43 @@ private fun AccountCard(
             R.string.account_roi_summary, Money.formatPercent(summary.roi), Money.formatSigned(summary.utilidad)
         ) else context.getString(R.string.investment)
     }
-    Card(onClick = { open(account) }, modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Column(Modifier.padding(start = 18.dp, top = 14.dp, end = 8.dp, bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                    androidx.compose.ui.viewinterop.AndroidView(
-                        factory = { ImageView(it) },
-                        update = { AccountAvatar.load(it, account) },
-                        modifier = Modifier.size(52.dp)
-                    )
-                }
-                Column(Modifier.weight(1f)) {
-                    Text(account.nombre, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(description, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-                Box {
-                    IconButton(onClick = { menuOpen = true }) {
-                        Icon(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.menu_more))
-                    }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        val actions = listOfNotNull(
-                            R.string.edit_account to edit,
-                            R.string.export_csv to csv,
-                            if (account.tipo != CuentaTipo.AHORRO) R.string.export_excel to excel else null,
-                            R.string.delete_account to delete
-                        )
-                        actions.forEach { (label, action) ->
-                            DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = {
-                                menuOpen = false
-                                action(account)
-                            })
-                        }
-                    }
-                }
+    Surface(onClick = { open(account) }, modifier = Modifier.fillMaxWidth(), color = Color.Transparent) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            androidx.compose.ui.viewinterop.AndroidView(
+                factory = { ImageView(it) },
+                update = { AccountAvatar.load(it, account) },
+                modifier = Modifier.size(40.dp)
+            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(account.nombre, style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(description, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(Money.format(amount), style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 66.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (account.tipo == CuentaTipo.AHORRO && account.metaCentavos > 0L) {
-                LinearProgressIndicator(
-                    progress = { (summary.ahorrado.toFloat() / account.metaCentavos).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth().padding(start = 66.dp, end = 12.dp).height(6.dp)
-                )
+            Text(Money.format(amount), modifier = Modifier.widthIn(max = 118.dp),
+                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Box {
+                IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(40.dp)) {
+                    Icon(painterResource(R.drawable.ic_more_vert),
+                        contentDescription = stringResource(R.string.menu_more))
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    val actions = listOfNotNull(
+                        R.string.edit_account to edit,
+                        R.string.export_csv to csv,
+                        if (account.tipo != CuentaTipo.AHORRO) R.string.export_excel to excel else null,
+                        R.string.delete_account to delete
+                    )
+                    actions.forEach { (label, action) ->
+                        DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = {
+                            menuOpen = false
+                            action(account)
+                        })
+                    }
+                }
             }
         }
     }

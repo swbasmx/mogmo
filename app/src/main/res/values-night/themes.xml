@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Finanzas" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#7AD1A6</item>
-        <item name="colorOnPrimary">#0B1F17</item>
-        <item name="colorPrimaryContainer">#1B4332</item>
-        <item name="colorOnPrimaryContainer">#EAF4EE</item>
-        <item name="colorSecondary">#4A9F7A</item>
-        <item name="colorOnSecondary">#0B1F17</item>
-        <item name="colorSecondaryContainer">#2D6A4F</item>
-        <item name="colorOnSecondaryContainer">#EAF4EE</item>
-        <item name="colorTertiary">#B7E4C7</item>
-        <item name="colorOnTertiary">#0B1F17</item>
-        <item name="colorTertiaryContainer">#2D6A4F</item>
-        <item name="colorOnTertiaryContainer">#EAF4EE</item>
+        <item name="colorPrimary">#AAB8FF</item>
+        <item name="colorOnPrimary">#161C32</item>
+        <item name="colorPrimaryContainer">#303A60</item>
+        <item name="colorOnPrimaryContainer">#E8ECFF</item>
+        <item name="colorSecondary">#8797E2</item>
+        <item name="colorOnSecondary">#161C32</item>
+        <item name="colorSecondaryContainer">#303A60</item>
+        <item name="colorOnSecondaryContainer">#E8ECFF</item>
+        <item name="colorTertiary">#B5BBD5</item>
+        <item name="colorOnTertiary">#161C32</item>
+        <item name="colorTertiaryContainer">#444E72</item>
+        <item name="colorOnTertiaryContainer">#E8ECFF</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
@@ -28,18 +28,18 @@
     </style>
 
     <style name="ThemeOverlay.Mogmo.Green" parent="">
-        <item name="colorPrimary">#7AD1A6</item>
-        <item name="colorOnPrimary">#0B1F17</item>
-        <item name="colorPrimaryContainer">#1B4332</item>
-        <item name="colorOnPrimaryContainer">#EAF4EE</item>
-        <item name="colorSecondary">#4A9F7A</item>
-        <item name="colorOnSecondary">#0B1F17</item>
-        <item name="colorSecondaryContainer">#2D6A4F</item>
-        <item name="colorOnSecondaryContainer">#EAF4EE</item>
-        <item name="colorTertiary">#B7E4C7</item>
-        <item name="colorOnTertiary">#0B1F17</item>
-        <item name="colorTertiaryContainer">#2D6A4F</item>
-        <item name="colorOnTertiaryContainer">#EAF4EE</item>
+        <item name="colorPrimary">@color/accent_green</item>
+        <item name="colorOnPrimary">#161C32</item>
+        <item name="colorPrimaryContainer">@color/accent_green_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_green_on_container</item>
+        <item name="colorSecondary">#8797E2</item>
+        <item name="colorOnSecondary">#161C32</item>
+        <item name="colorSecondaryContainer">#303A60</item>
+        <item name="colorOnSecondaryContainer">#E8ECFF</item>
+        <item name="colorTertiary">#B5BBD5</item>
+        <item name="colorOnTertiary">#161C32</item>
+        <item name="colorTertiaryContainer">#444E72</item>
+        <item name="colorOnTertiaryContainer">#E8ECFF</item>
     </style>
 
     <style name="ThemeOverlay.Mogmo.Blue" parent="">

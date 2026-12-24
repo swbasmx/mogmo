@@ -213,6 +213,8 @@ class MainActivity : AppCompatActivity() {
         showRoot(ComposeHomeFragment())
     }
 
+    fun showMovements() = selectRoot(R.id.nav_movements)
+
     fun openFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)

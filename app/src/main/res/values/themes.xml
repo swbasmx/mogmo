@@ -10,10 +10,10 @@
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorSecondaryContainer">@color/green_100</item>
         <item name="colorOnSecondaryContainer">@color/green_800</item>
-        <item name="colorTertiary">#74C69D</item>
-        <item name="colorOnTertiary">#0B1F17</item>
-        <item name="colorTertiaryContainer">#D8F3DC</item>
-        <item name="colorOnTertiaryContainer">#1B4332</item>
+        <item name="colorTertiary">#8292D6</item>
+        <item name="colorOnTertiary">#202127</item>
+        <item name="colorTertiaryContainer">#E9EDFF</item>
+        <item name="colorOnTertiaryContainer">#2D408D</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
@@ -29,8 +29,8 @@
     </style>
 
     <style name="Theme.Mogmo.Onboarding" parent="Theme.Finanzas">
-        <item name="android:statusBarColor">@color/green_900</item>
-        <item name="android:navigationBarColor">@color/green_900</item>
+        <item name="android:statusBarColor">#252D48</item>
+        <item name="android:navigationBarColor">#252D48</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
@@ -97,7 +97,7 @@
 
 
     <style name="Widget.Mogmo.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">24dp</item>
+        <item name="cardCornerRadius">14dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
         <item name="cardBackgroundColor">@color/surface_variant</item>
@@ -108,21 +108,21 @@
         <item name="boxBackgroundColor">@color/surface</item>
         <item name="boxStrokeColor">?attr/colorPrimary</item>
         <item name="boxStrokeWidth">1dp</item>
-        <item name="boxCornerRadiusTopStart">18dp</item>
-        <item name="boxCornerRadiusTopEnd">18dp</item>
-        <item name="boxCornerRadiusBottomStart">18dp</item>
-        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
         <item name="hintTextColor">@color/text_secondary</item>
         <item name="android:textColorHint">@color/text_muted</item>
     </style>
 
     <style name="Widget.Mogmo.Button" parent="Widget.Material3.Button">
-        <item name="cornerRadius">22dp</item>
+        <item name="cornerRadius">12dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Widget.Mogmo.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="cornerRadius">22dp</item>
+        <item name="cornerRadius">12dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
@@ -135,10 +135,10 @@
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorSecondaryContainer">@color/green_100</item>
         <item name="colorOnSecondaryContainer">@color/green_800</item>
-        <item name="colorTertiary">#74C69D</item>
-        <item name="colorOnTertiary">#0B1F17</item>
-        <item name="colorTertiaryContainer">#D8F3DC</item>
-        <item name="colorOnTertiaryContainer">#1B4332</item>
+        <item name="colorTertiary">#8292D6</item>
+        <item name="colorOnTertiary">#202127</item>
+        <item name="colorTertiaryContainer">#E9EDFF</item>
+        <item name="colorOnTertiaryContainer">#2D408D</item>
     </style>
 
     <style name="ThemeOverlay.Mogmo.Blue" parent="">

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Mogmo</string>
+    <string name="accent_ink">Azul tinta</string>
+    <string name="home_overview">TU PANORAMA</string>
+    <string name="home_your_money">Tu dinero</string>
+    <string name="home_net_worth">Patrimonio actual</string>
+    <string name="home_accounts">Tus cuentas</string>
+    <string name="home_activity">Actividad reciente</string>
+    <string name="home_add_account">Añadir cuenta</string>
+    <string name="home_see_movements">Ver movimientos</string>
+    <string name="home_spending">Gastos recientes</string>
+    <string name="home_account_total">%1$d cuentas</string>
+    <string name="goal_progress_percent">%1$d%% completado</string>
+    <string name="goal_no_target">Sin meta definida</string>
     <string name="home_hero_label">Tu balance de un vistazo</string>
     <string name="home_hero_accounts">%1$d cuentas en orden</string>
     <string name="add">Añadir</string>

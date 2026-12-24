@@ -32,30 +32,30 @@ fun MogmoTheme(content: @Composable () -> Unit) {
         else -> systemDark
     }
     val scheme = if (dark) {
-        val primary = lerp(accent, Color.White, 0.46f)
+        val primary = lerp(accent, Color.White, 0.45f)
         darkColorScheme(
-            primary = primary, onPrimary = Color(0xFF1C1B1F),
-            primaryContainer = lerp(accent, Color(0xFF211F26), 0.69f),
-            onPrimaryContainer = Color(0xFFF3EDF7),
-            surface = Color(0xFF141218), onSurface = Color(0xFFE6E1E5),
-            surfaceContainer = Color(0xFF211F26),
-            surfaceContainerLow = Color(0xFF1D1B20),
-            surfaceContainerHigh = Color(0xFF2B2930),
-            onSurfaceVariant = Color(0xFFCAC4D0),
-            outlineVariant = Color(0xFF49454F)
+            primary = primary, onPrimary = Color(0xFF161C32),
+            primaryContainer = lerp(accent, Color(0xFF252A36), 0.65f),
+            onPrimaryContainer = Color(0xFFE8ECFF),
+            surface = Color(0xFF17191F), onSurface = Color(0xFFF2F1ED),
+            surfaceContainer = Color(0xFF24272E),
+            surfaceContainerLow = Color(0xFF202228),
+            surfaceContainerHigh = Color(0xFF30343C),
+            onSurfaceVariant = Color(0xFFC7C9D0),
+            outlineVariant = Color(0xFF444852)
         )
     } else {
-        val primary = lerp(accent, Color.Black, 0.16f)
+        val primary = accent
         lightColorScheme(
             primary = primary, onPrimary = Color.White,
-            primaryContainer = lerp(accent, Color.White, 0.86f),
-            onPrimaryContainer = lerp(accent, Color.Black, 0.58f),
-            surface = Color(0xFFFFFBFE), onSurface = Color(0xFF1C1B1F),
-            surfaceContainer = Color(0xFFF3EDF7),
-            surfaceContainerLow = Color(0xFFF7F2FA),
-            surfaceContainerHigh = Color(0xFFECE6F0),
-            onSurfaceVariant = Color(0xFF49454F),
-            outlineVariant = Color(0xFFCAC4D0)
+            primaryContainer = lerp(accent, Color.White, 0.87f),
+            onPrimaryContainer = lerp(accent, Color.Black, 0.32f),
+            surface = Color(0xFFF7F6F2), onSurface = Color(0xFF202127),
+            surfaceContainer = Color.White,
+            surfaceContainerLow = Color(0xFFF1F0ED),
+            surfaceContainerHigh = Color(0xFFEAE9E6),
+            onSurfaceVariant = Color(0xFF62656D),
+            outlineVariant = Color(0xFFDFE0E2)
         )
     }
     val manrope = remember { FontFamily(Font(R.font.manrope)) }
@@ -78,10 +78,10 @@ fun MogmoTheme(content: @Composable () -> Unit) {
     MaterialExpressiveTheme(
         colorScheme = scheme,
         shapes = Shapes(
-            small = RoundedCornerShape(12.dp),
-            medium = RoundedCornerShape(20.dp),
-            large = RoundedCornerShape(28.dp),
-            extraLarge = RoundedCornerShape(32.dp)
+            small = RoundedCornerShape(8.dp),
+            medium = RoundedCornerShape(12.dp),
+            large = RoundedCornerShape(14.dp),
+            extraLarge = RoundedCornerShape(18.dp)
         ),
         typography = typography,
         content = content

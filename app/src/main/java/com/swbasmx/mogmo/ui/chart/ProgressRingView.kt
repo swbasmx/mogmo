@@ -42,10 +42,10 @@ class ProgressRingView @JvmOverloads constructor(
     }
 
     private fun applyThemeColors() {
-        val primary = MaterialColors.getColor(this, MaterialR.attr.colorPrimary, Color.parseColor("#2D6A4F"))
+        val primary = MaterialColors.getColor(this, MaterialR.attr.colorPrimary, Color.parseColor("#4356B4"))
         val track = MaterialColors.getColor(this, MaterialR.attr.colorOutline, Color.parseColor("#8FA99A"))
-        val text = MaterialColors.getColor(this, MaterialR.attr.colorOnSurface, Color.parseColor("#14342B"))
-        val muted = MaterialColors.getColor(this, MaterialR.attr.colorOnSurfaceVariant, Color.parseColor("#52796F"))
+        val text = MaterialColors.getColor(this, MaterialR.attr.colorOnSurface, Color.parseColor("#202127"))
+        val muted = MaterialColors.getColor(this, MaterialR.attr.colorOnSurfaceVariant, Color.parseColor("#62656D"))
         setColors(primary, track, text, muted)
     }
 

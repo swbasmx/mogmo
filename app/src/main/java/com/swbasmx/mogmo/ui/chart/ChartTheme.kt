@@ -14,8 +14,8 @@ object ChartTheme {
     fun onSurface(view: View): Int = color(view, MaterialR.attr.colorOnSurface, 0xFF14342B.toInt())
     fun onSurfaceVariant(view: View): Int = color(view, MaterialR.attr.colorOnSurfaceVariant, 0xFF52796F.toInt())
     fun outline(view: View): Int = color(view, MaterialR.attr.colorOutline, 0xFF8FA99A.toInt())
-    fun primary(view: View): Int = color(view, MaterialR.attr.colorPrimary, 0xFF2D6A4F.toInt())
+    fun primary(view: View): Int = color(view, MaterialR.attr.colorPrimary, 0xFF4356B4.toInt())
     fun secondary(view: View): Int = color(view, MaterialR.attr.colorSecondary, 0xFF52796F.toInt())
-    fun tertiary(view: View): Int = color(view, MaterialR.attr.colorTertiary, 0xFF74C69D.toInt())
+    fun tertiary(view: View): Int = color(view, MaterialR.attr.colorTertiary, 0xFF8292D6.toInt())
     fun surfaceVariant(view: View): Int = color(view, MaterialR.attr.colorSurfaceVariant, 0xFFEAF4EE.toInt())
 }

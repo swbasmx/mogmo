@@ -23,27 +23,30 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,7 +75,6 @@ import com.swbasmx.mogmo.model.Cuenta
 import com.swbasmx.mogmo.model.CuentaTipo
 import com.swbasmx.mogmo.model.Movimiento
 import com.swbasmx.mogmo.model.Resumen
-import com.swbasmx.mogmo.ui.chart.ProgressRingView
 import com.swbasmx.mogmo.ui.dialog.AccountDialog
 import com.swbasmx.mogmo.ui.dialog.MovementDialog
 import com.swbasmx.mogmo.ui.theme.MogmoTheme
@@ -229,9 +231,9 @@ private fun SavingsScreen(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(data?.account?.nombre ?: stringResource(R.string.savings_goal),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            TopAppBar(
+                title = { Text(stringResource(R.string.savings_goal),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
@@ -261,12 +263,14 @@ private fun SavingsScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
-            if (data != null) Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+            if (data != null) Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = { onNewMovement(Categoria.APORTE) }, modifier = Modifier.weight(1f)) {
+                Button(onClick = { onNewMovement(Categoria.APORTE) }, modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)) {
                     Text(stringResource(R.string.add_contribution), maxLines = 1)
                 }
-                Button(onClick = { onNewMovement(Categoria.RETIRO) }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = { onNewMovement(Categoria.RETIRO) }, modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)) {
                     Text(stringResource(R.string.add_withdrawal), maxLines = 1)
                 }
             }
@@ -284,63 +288,83 @@ private fun SavingsScreen(
             }
             data != null -> LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(insets),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                        Column(Modifier.fillMaxWidth().padding(20.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            AndroidView(
-                                factory = { ImageView(it) },
-                                update = { AccountAvatar.loadCover(it, data.account) },
-                                modifier = Modifier.fillMaxWidth().height(172.dp)
-                            )
+                    Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (!data.account.imagen.isNullOrBlank()) AndroidView(
+                            factory = { ImageView(it) },
+                            update = { AccountAvatar.load(it, data.account) },
+                            modifier = Modifier.size(48.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.savings_goal), style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(data.account.nombre, style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Text(stringResource(if (data.account.metaCentavos > 0 && data.summary.ahorrado >= data.account.metaCentavos)
-                                R.string.goal_completed else R.string.goal_in_progress),
-                                style = MaterialTheme.typography.bodyMedium)
-                            Text(stringResource(R.string.savings_saved), style = MaterialTheme.typography.labelLarge)
-                            Text(Money.format(data.summary.ahorrado), style = MaterialTheme.typography.headlineLarge,
-                                fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(stringResource(R.string.goal_due, Money.format(data.account.metaCentavos)),
-                                style = MaterialTheme.typography.bodyLarge)
-                            val percent = if (data.account.metaCentavos > 0) {
-                                (data.summary.ahorrado.toDouble() * 100.0 / data.account.metaCentavos).toFloat().coerceIn(0f, 100f)
-                            } else 0f
-                            val ringLabel = stringResource(R.string.goal_complete_short)
-                            AndroidView(
-                                factory = { ProgressRingView(it) },
-                                update = { it.setData(percent, "${percent.toInt()}%", ringLabel) },
-                                modifier = Modifier.size(170.dp).align(Alignment.CenterHorizontally)
-                            )
-                            Text(stringResource(R.string.remaining_amount,
-                                Money.format((data.account.metaCentavos - data.summary.ahorrado).coerceAtLeast(0))),
-                                modifier = Modifier.align(Alignment.CenterHorizontally))
-                            Text(data.account.fechaMeta?.let { stringResource(R.string.goal_deadline_label, Dates.format(it)) }
-                                ?: stringResource(R.string.goal_no_deadline),
-                                modifier = Modifier.align(Alignment.CenterHorizontally))
-                            val projection = remember(data.movements, data.account, data.summary) {
-                                savingsProjection(data.movements, data.account.metaCentavos, data.summary.ahorrado,
-                                    data.account.fechaMeta, YearMonth.now())
-                            }
-                            projection?.let {
-                                val date = "${Dates.monthLabel(it.month.atDay(1).toEpochDay())} ${it.month.year}"
-                                Text(stringResource(if (it.pastDeadline) R.string.goal_projection_late
-                                    else R.string.goal_projection_on_track, date))
-                            }
                         }
                     }
                 }
                 item {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        SavingsMetric(stringResource(R.string.savings_contributions), Money.format(data.summary.aportes), Modifier.weight(1f))
-                        SavingsMetric(stringResource(R.string.savings_withdrawals), Money.format(data.summary.retiros), Modifier.weight(1f))
+                    Surface(color = MaterialTheme.colorScheme.primaryContainer,
+                        shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.fillMaxWidth().padding(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(stringResource(R.string.savings_saved), style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Text(Money.format(data.summary.ahorrado), style = MaterialTheme.typography.headlineLarge,
+                                fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (data.account.metaCentavos > 0L) {
+                                val percent = (data.summary.ahorrado.toDouble() / data.account.metaCentavos)
+                                    .toFloat().coerceIn(0f, 1f)
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(stringResource(R.string.savings_target), style = MaterialTheme.typography.bodySmall)
+                                    Text(Money.format(data.account.metaCentavos), style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.SemiBold)
+                                }
+                                LinearProgressIndicator(progress = { percent }, modifier = Modifier.fillMaxWidth().height(6.dp),
+                                    color = MaterialTheme.colorScheme.primary,
+                                    trackColor = MaterialTheme.colorScheme.outlineVariant)
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(stringResource(R.string.goal_progress_percent, (percent * 100).toInt()),
+                                        style = MaterialTheme.typography.bodySmall)
+                                    Text(stringResource(R.string.remaining_amount,
+                                        Money.format((data.account.metaCentavos - data.summary.ahorrado).coerceAtLeast(0))),
+                                        style = MaterialTheme.typography.bodySmall, maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis)
+                                }
+                            } else Text(stringResource(R.string.goal_no_target), style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
                 item {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    Column(Modifier.fillMaxWidth().padding(top = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.savings_contributions), style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold)
+                        SavingsMetric(stringResource(R.string.savings_contributions), Money.format(data.summary.aportes))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        SavingsMetric(stringResource(R.string.savings_withdrawals), Money.format(data.summary.retiros))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        Text(data.account.fechaMeta?.let { stringResource(R.string.goal_deadline_label, Dates.format(it)) }
+                            ?: stringResource(R.string.goal_no_deadline),
+                            style = MaterialTheme.typography.bodyMedium)
+                        val projection = remember(data.movements, data.account, data.summary) {
+                            savingsProjection(data.movements, data.account.metaCentavos, data.summary.ahorrado,
+                                data.account.fechaMeta, YearMonth.now())
+                        }
+                        projection?.let {
+                            val date = "${Dates.monthLabel(it.month.atDay(1).toEpochDay())} ${it.month.year}"
+                            Text(stringResource(if (it.pastDeadline) R.string.goal_projection_late
+                                else R.string.goal_projection_on_track, date), style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                item {
+                    Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(stringResource(R.string.history), style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold)
@@ -352,6 +376,7 @@ private fun SavingsScreen(
                 if (data.movements.isEmpty()) item { Text(stringResource(R.string.no_movements)) }
                 items(data.movements.take(4), key = { it.id }) { movement ->
                     SavingsMovementRow(movement, onEditMovement) { requestDelete(movement) }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }
         }
@@ -397,21 +422,20 @@ private fun SavingsScreen(
 }
 
 @Composable
-private fun SavingsMetric(title: String, amount: String, modifier: Modifier) {
-    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Column(Modifier.padding(16.dp)) {
-            Text(title, style = MaterialTheme.typography.bodySmall)
-            Text(amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+private fun SavingsMetric(title: String, amount: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(title, style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
 @Composable
 private fun SavingsMovementRow(movement: Movimiento, onEdit: (Movimiento) -> Unit, onDelete: () -> Unit) {
     val sign = if (movement.categoria == Categoria.APORTE) "+" else "−"
-    Card(onClick = { onEdit(movement) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 14.dp, end = 8.dp, bottom = 14.dp),
+    Surface(onClick = { onEdit(movement) }, color = MaterialTheme.colorScheme.surface) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(movement.concepto, style = MaterialTheme.typography.titleMedium,
@@ -422,8 +446,7 @@ private fun SavingsMovementRow(movement: Movimiento, onEdit: (Movimiento) -> Uni
             }
             Text("$sign ${Money.format(movement.montoCentavos)}", style = MaterialTheme.typography.titleSmall,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
-                color = if (movement.categoria == Categoria.APORTE) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurface)
+                color = MaterialTheme.colorScheme.onSurface)
             Box {
                 var menuOpen by remember { mutableStateOf(false) }
                 IconButton(onClick = { menuOpen = true }) {

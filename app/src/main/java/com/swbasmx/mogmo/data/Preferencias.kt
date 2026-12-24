@@ -24,7 +24,7 @@ class Preferencias(context: Context) {
         set(value) = prefs.edit().putString(KEY_TEMA, value).apply()
 
     var accent: String
-        get() = prefs.getString(KEY_ACCENT, "green") ?: "green"
+        get() = prefs.getString(KEY_ACCENT, "ink") ?: "ink"
         set(value) = prefs.edit().putString(KEY_ACCENT, value).apply()
 
     var widgetTransparent: Boolean

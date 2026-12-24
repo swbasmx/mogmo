@@ -201,7 +201,8 @@ private fun SettingsScreen(
                             FilterChip(
                                 selected = selectedAccent == accent,
                                 onClick = { selectedAccent = accent; onAccent(accent) },
-                                label = { Text(accent.key.replaceFirstChar { it.uppercaseChar() }) },
+                                label = { Text(if (accent == Accent.INK) stringResource(R.string.accent_ink)
+                                    else accent.key.replaceFirstChar { it.uppercaseChar() }) },
                                 leadingIcon = {
                                     Box(Modifier.size(18.dp).background(Color(accent.previewColor), CircleShape))
                                 }

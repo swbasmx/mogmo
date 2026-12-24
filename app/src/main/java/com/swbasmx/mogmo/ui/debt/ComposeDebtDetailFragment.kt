@@ -23,14 +23,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -224,10 +225,9 @@ private fun DebtScreen(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeFlexibleTopAppBar(
+            TopAppBar(
                 title = { Text(data?.account?.nombre ?: stringResource(R.string.debt),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                subtitle = { Text("${stringResource(R.string.debt)} · ${Labels(LocalContext.current).direccion(data?.account?.direccion)}") },
+                    style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
@@ -259,12 +259,14 @@ private fun DebtScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
-            if (data != null) Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+            if (data != null) Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = { onNewMovement(Categoria.CARGO) }, modifier = Modifier.weight(1f)) {
+                Button(onClick = { onNewMovement(Categoria.CARGO) }, modifier = Modifier.weight(1f),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) {
                     Text(stringResource(if (theyOwe) R.string.lend_money else R.string.add_debt), maxLines = 1)
                 }
-                Button(onClick = { onNewMovement(Categoria.ABONO) }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = { onNewMovement(Categoria.ABONO) }, modifier = Modifier.weight(1f),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) {
                     Text(stringResource(if (theyOwe) R.string.collect_money else R.string.register_payment), maxLines = 1)
                 }
             }
@@ -282,14 +284,13 @@ private fun DebtScreen(
             }
             data != null -> LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(insets),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 item { DebtSummary(data.summary, data.movements.size) }
                 if (data.movements.isNotEmpty()) {
                     item {
-                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-                            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Text(stringResource(R.string.balance_evolution), style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold)
                                 Text(stringResource(R.string.balance_evolution_sub), style = MaterialTheme.typography.bodyMedium)
@@ -302,7 +303,6 @@ private fun DebtScreen(
                                     update = { it.setData(points) },
                                     modifier = Modifier.fillMaxWidth().height(190.dp)
                                 )
-                            }
                         }
                     }
                 }
@@ -313,6 +313,7 @@ private fun DebtScreen(
                 } else {
                     items(data.movements, key = { it.id }) { movement ->
                         DebtMovementRow(movement, onEditMovement) { pendingDelete = movement }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
                 }
             }
@@ -344,8 +345,9 @@ private fun DebtScreen(
 
 @Composable
 private fun DebtSummary(summary: Resumen, count: Int) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-        Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Surface(color = MaterialTheme.colorScheme.primaryContainer,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)) {
+        Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.balance), style = MaterialTheme.typography.titleMedium)
             Text(Money.format(summary.saldoDeuda), style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -374,8 +376,8 @@ private fun DebtSummary(summary: Resumen, count: Int) {
 private fun DebtMovementRow(movement: Movimiento, onEdit: (Movimiento) -> Unit, onDelete: () -> Unit) {
     val label = Labels(LocalContext.current).categoriaCorta(movement.categoria)
     val sign = if (movement.categoria == Categoria.CARGO) "+" else "−"
-    Card(onClick = { onEdit(movement) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Row(Modifier.fillMaxWidth().padding(start = 18.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
+    Surface(onClick = { onEdit(movement) }, color = MaterialTheme.colorScheme.surface) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(movement.concepto, style = MaterialTheme.typography.titleMedium,

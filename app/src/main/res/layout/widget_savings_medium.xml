@@ -52,7 +52,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="8dp"
                 android:paddingBottom="4dp"
-                android:textColor="#0F7B5B"
+                android:textColor="@color/accent_green"
                 android:textSize="9sp"
                 android:textStyle="bold"
                 style="@style/Widget.Mogmo.WidgetAmount" />
@@ -113,7 +113,7 @@
         android:paddingEnd="9dp"
         android:paddingBottom="6dp"
         android:text="@string/widget_add_contribution"
-        android:textColor="#0F7B5B"
+        android:textColor="@color/accent_green"
         android:textSize="8sp"
         android:textStyle="bold"
         style="@style/Widget.Mogmo.WidgetText" />

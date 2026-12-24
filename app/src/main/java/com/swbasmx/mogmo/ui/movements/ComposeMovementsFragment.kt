@@ -28,16 +28,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -236,19 +234,19 @@ private fun MovementsScreen(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(stringResource(R.string.movements), fontWeight = FontWeight.Bold) },
-                windowInsets = WindowInsets(0, 0, 0, 0)
-            )
+            Row(Modifier.fillMaxWidth().padding(start = 24.dp, top = 14.dp, end = 24.dp, bottom = 12.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.movements), style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Button(onClick = { onAdd { scope.launch { snackbar.showSnackbar(noAccounts) } } },
+                    shape = RoundedCornerShape(12.dp)) {
+                    Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(stringResource(R.string.add), modifier = Modifier.padding(start = 6.dp))
+                }
+            }
         },
-        snackbarHost = { SnackbarHost(snackbar) },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { onAdd { scope.launch { snackbar.showSnackbar(noAccounts) } } },
-                text = { Text(stringResource(R.string.add_movement)) },
-                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) }
-            )
-        }
+        snackbarHost = { SnackbarHost(snackbar) }
     ) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
             OutlinedTextField(
@@ -257,16 +255,17 @@ private fun MovementsScreen(
                 label = { Text(stringResource(R.string.search_movements)) },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
             )
             LazyRow(
-                contentPadding = PaddingValues(horizontal = 20.dp),
+                contentPadding = PaddingValues(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val options = listOf(
                     MovementFilter.ALL to R.string.filter_all,
-                    MovementFilter.EXPENSES to R.string.expenses,
                     MovementFilter.INCOMES to R.string.incomes,
+                    MovementFilter.EXPENSES to R.string.expenses,
                     MovementFilter.DEBTS to R.string.filter_debts
                 )
                 items(options) { (value, label) ->
@@ -294,7 +293,7 @@ private fun MovementsScreen(
                 results.isEmpty() -> Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Surface(shape = RoundedCornerShape(28.dp),
+                        Surface(shape = RoundedCornerShape(14.dp),
                             color = MaterialTheme.colorScheme.primaryContainer) {
                             Icon(painterResource(R.drawable.ic_list), contentDescription = null,
                                 modifier = Modifier.padding(22.dp).size(36.dp),
@@ -306,8 +305,7 @@ private fun MovementsScreen(
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 100.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp)
                 ) {
                     byDay.forEach { (day, daily) ->
                         stickyHeader(key = "day_$day") {
@@ -315,14 +313,15 @@ private fun MovementsScreen(
                                 Dates.format(day),
                                 modifier = Modifier.fillMaxWidth()
                                     .background(MaterialTheme.colorScheme.surface)
-                                    .padding(top = 18.dp, bottom = 10.dp, start = 4.dp),
-                                style = MaterialTheme.typography.titleSmall,
+                                    .padding(top = 20.dp, bottom = 9.dp),
+                                style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                         items(daily, key = { it.movimiento.id }) { item ->
                             MovementCard(item, onEdit, onDeleteRequest = { pendingDelete = item })
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     }
                 }
@@ -363,10 +362,8 @@ private fun MovementCard(
 ) {
     val movement = item.movimiento
     val label = Labels(LocalContext.current).categoriaCorta(movement.categoria)
-    val positive = movement.categoria == Categoria.INGRESO || movement.categoria == Categoria.ABONO ||
-        movement.categoria == Categoria.APORTE
     val sign = if (movement.categoria in setOf(Categoria.INGRESO, Categoria.CARGO, Categoria.APORTE)) "+" else "−"
-    val amount = "$sign ${Money.format(movement.montoCentavos)}"
+    val amount = "$sign${Money.format(movement.montoCentavos)}"
     val icon = when (movement.categoria) {
         Categoria.INGRESO -> R.drawable.ic_trending_up
         Categoria.APORTE, Categoria.RETIRO -> R.drawable.ic_savings
@@ -381,7 +378,7 @@ private fun MovementCard(
         state = swipe,
         backgroundContent = {
             Box(
-                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(24.dp))
+                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(12.dp))
                     .padding(horizontal = 20.dp),
                 contentAlignment = if (swipe.dismissDirection == SwipeToDismissBoxValue.EndToStart)
                     Alignment.CenterEnd else Alignment.CenterStart
@@ -390,43 +387,35 @@ private fun MovementCard(
             }
         }
     ) {
-        Card(
+        Surface(
             onClick = { onEdit(item) },
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 14.dp, top = 12.dp, end = 4.dp, bottom = 12.dp),
+                Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Surface(shape = RoundedCornerShape(16.dp),
-                    color = if (positive) MaterialTheme.colorScheme.primaryContainer
-                    else MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Surface(shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow) {
                     Icon(painterResource(icon), contentDescription = null,
-                        modifier = Modifier.padding(12.dp).size(20.dp),
-                        tint = if (positive) MaterialTheme.colorScheme.onPrimaryContainer
-                        else MaterialTheme.colorScheme.onSurfaceVariant)
+                        modifier = Modifier.padding(10.dp).size(20.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(movement.concepto, style = MaterialTheme.typography.titleMedium,
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(movement.concepto, style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(item.cuentaNombre, style = MaterialTheme.typography.bodyMedium,
+                    Text("${item.cuentaNombre} · $label", style = MaterialTheme.typography.bodySmall,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Column(Modifier.widthIn(max = 122.dp), horizontalAlignment = Alignment.End) {
-                    Text(amount, style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        color = if (positive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
-                    Text(label, style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                Text(amount, modifier = Modifier.widthIn(max = 120.dp),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Box {
                     var expanded by remember { mutableStateOf(false) }
-                    IconButton(onClick = { expanded = true }) {
+                    IconButton(onClick = { expanded = true }, modifier = Modifier.size(40.dp)) {
                         Icon(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.menu_more))
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
