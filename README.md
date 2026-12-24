@@ -76,7 +76,7 @@ la pestaña **Actions** del repositorio. Es una APK **debug**, no una versión
 firmada para distribución. El servidor local de sincronización es opcional y
 no forma parte de esta compilación.
 
-Las pantallas de inicio, movimientos, detalle de deudas, ajustes y acerca de usan Jetpack Compose y Material 3 Expressive.
+Las pantallas de inicio, movimientos, deudas, ahorro, ajustes y acerca de usan Jetpack Compose y Material 3 Expressive.
 El resto de pantallas sigue en XML mientras se migra de forma gradual para conservar
 los datos y las funciones existentes.
 

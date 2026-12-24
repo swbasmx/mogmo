@@ -30,7 +30,7 @@ import com.swbasmx.mogmo.ui.debt.ComposeDebtDetailFragment
 import com.swbasmx.mogmo.ui.home.ComposeHomeFragment
 import com.swbasmx.mogmo.ui.dialog.MovementDialog
 import com.swbasmx.mogmo.ui.investment.InvestmentDetailFragment
-import com.swbasmx.mogmo.ui.savings.SavingsDetailFragment
+import com.swbasmx.mogmo.ui.savings.ComposeSavingsDetailFragment
 import com.swbasmx.mogmo.ui.movements.ComposeMovementsFragment
 import com.swbasmx.mogmo.ui.settings.ComposeSettingsFragment
 import com.swbasmx.mogmo.util.ThemeManager
@@ -228,7 +228,7 @@ class MainActivity : AppCompatActivity() {
         val fragment = when (cuenta.tipo) {
             CuentaTipo.DEUDA -> ComposeDebtDetailFragment.newInstance(cuenta.id)
             CuentaTipo.INVERSION -> InvestmentDetailFragment.newInstance(cuenta.id)
-            CuentaTipo.AHORRO -> SavingsDetailFragment.newInstance(cuenta.id)
+            CuentaTipo.AHORRO -> ComposeSavingsDetailFragment.newInstance(cuenta.id)
         }
         openFragment(fragment)
     }
