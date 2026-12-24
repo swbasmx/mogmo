@@ -33,6 +33,8 @@
     <string name="movements">Movimientos</string>
     <string name="no_movements">Sin movimientos registrados.</string>
     <string name="no_matching_movements">No hay movimientos que coincidan con tu búsqueda.</string>
+    <string name="movement_count">%1$d movimientos</string>
+    <string name="movement_count_one">1 movimiento</string>
     <string name="movement_load_error">No se pudieron cargar los movimientos.</string>
     <string name="account_load_error">No se pudo cargar la cuenta.</string>
     <string name="movement_action_error">No se pudo eliminar el movimiento.</string>

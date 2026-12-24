@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#111214</color>
-    <color name="surface">#1C1B1A</color>
-    <color name="surface_variant">#282522</color>
-    <color name="outline">#3D3832</color>
+    <color name="bg">#121715</color>
+    <color name="surface">#222A26</color>
+    <color name="surface_variant">#2B3530</color>
+    <color name="outline">#3E4B43</color>
     <color name="outline_strong">#514A42</color>
-    <color name="text_primary">#F7F3EC</color>
-    <color name="text_secondary">#B9B2A8</color>
-    <color name="text_muted">#8F877D</color>
-    <color name="divider">#3D3832</color>
+    <color name="text_primary">#F2F4F1</color>
+    <color name="text_secondary">#C2CCC4</color>
+    <color name="text_muted">#AAB8AE</color>
+    <color name="divider">#3E4B43</color>
     <color name="green_50">#282522</color>
     <color name="green_100">#182A21</color>
     <color name="green_300">#5E6B64</color>

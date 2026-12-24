@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -44,6 +45,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
@@ -272,6 +274,15 @@ private fun MovementsScreen(
                         label = { Text(stringResource(label)) })
                 }
             }
+            if (loaded && !loadFailed && results.isNotEmpty()) {
+                Text(
+                    if (results.size == 1) stringResource(R.string.movement_count_one)
+                    else stringResource(R.string.movement_count, results.size),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 8.dp)
+                )
+            }
             when {
                 !loaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 loadFailed -> Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -281,13 +292,22 @@ private fun MovementsScreen(
                     }
                 }
                 results.isEmpty() -> Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                    Text(stringResource(if (movements.isEmpty()) R.string.no_movements else R.string.no_matching_movements),
-                        style = MaterialTheme.typography.bodyLarge)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Surface(shape = RoundedCornerShape(28.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer) {
+                            Icon(painterResource(R.drawable.ic_list), contentDescription = null,
+                                modifier = Modifier.padding(22.dp).size(36.dp),
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                        Text(stringResource(if (movements.isEmpty()) R.string.no_movements else R.string.no_matching_movements),
+                            style = MaterialTheme.typography.titleMedium)
+                    }
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 100.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     byDay.forEach { (day, daily) ->
                         stickyHeader(key = "day_$day") {
@@ -295,7 +315,7 @@ private fun MovementsScreen(
                                 Dates.format(day),
                                 modifier = Modifier.fillMaxWidth()
                                     .background(MaterialTheme.colorScheme.surface)
-                                    .padding(vertical = 10.dp, horizontal = 4.dp),
+                                    .padding(top = 18.dp, bottom = 10.dp, start = 4.dp),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold
@@ -347,6 +367,12 @@ private fun MovementCard(
         movement.categoria == Categoria.APORTE
     val sign = if (movement.categoria in setOf(Categoria.INGRESO, Categoria.CARGO, Categoria.APORTE)) "+" else "−"
     val amount = "$sign ${Money.format(movement.montoCentavos)}"
+    val icon = when (movement.categoria) {
+        Categoria.INGRESO -> R.drawable.ic_trending_up
+        Categoria.APORTE, Categoria.RETIRO -> R.drawable.ic_savings
+        Categoria.CARGO, Categoria.ABONO -> R.drawable.ic_debt
+        else -> R.drawable.ic_trending_down
+    }
     val swipe = rememberSwipeToDismissBoxState(confirmValueChange = { value ->
         if (value != SwipeToDismissBoxValue.Settled) onDeleteRequest()
         false
@@ -367,25 +393,37 @@ private fun MovementCard(
         Card(
             onClick = { onEdit(item) },
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(20.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 18.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
+                Modifier.fillMaxWidth().padding(start = 14.dp, top = 12.dp, end = 4.dp, bottom = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                Surface(shape = RoundedCornerShape(16.dp),
+                    color = if (positive) MaterialTheme.colorScheme.primaryContainer
+                    else MaterialTheme.colorScheme.surfaceContainerHigh) {
+                    Icon(painterResource(icon), contentDescription = null,
+                        modifier = Modifier.padding(12.dp).size(20.dp),
+                        tint = if (positive) MaterialTheme.colorScheme.onPrimaryContainer
+                        else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(movement.concepto, style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(item.cuentaNombre, style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(label, style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text(amount, modifier = Modifier.widthIn(max = 152.dp), style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    color = if (positive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                Column(Modifier.widthIn(max = 122.dp), horizontalAlignment = Alignment.End) {
+                    Text(amount, style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        color = if (positive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                    Text(label, style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
                 Box {
                     var expanded by remember { mutableStateOf(false) }
                     IconButton(onClick = { expanded = true }) {

@@ -12,6 +12,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -33,6 +36,8 @@ import com.swbasmx.mogmo.ui.investment.InvestmentDetailFragment
 import com.swbasmx.mogmo.ui.savings.ComposeSavingsDetailFragment
 import com.swbasmx.mogmo.ui.movements.ComposeMovementsFragment
 import com.swbasmx.mogmo.ui.settings.ComposeSettingsFragment
+import com.swbasmx.mogmo.ui.theme.MogmoNavigation
+import com.swbasmx.mogmo.ui.theme.MogmoTheme
 import com.swbasmx.mogmo.util.ThemeManager
 import com.swbasmx.mogmo.widget.SavingsWidgets
 import kotlinx.coroutines.Dispatchers
@@ -54,7 +59,7 @@ class MainActivity : AppCompatActivity() {
     private var pendingCsvCategories: Set<Categoria>? = null
     private var pendingCsvMonth: YearMonth? = null
     private var appliedAccent: String? = null
-    private var selectedNavId: Int = R.id.nav_home
+    private var selectedNavId by mutableIntStateOf(R.id.nav_home)
     private var lastInsets: WindowInsetsCompat? = null
 
     private val exportLauncher =
@@ -93,30 +98,15 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        if (savedInstanceState == null) {
-            selectedNavId = R.id.nav_home
-            binding.bottomNav.selectedItemId = R.id.nav_home
-            showRoot(ComposeHomeFragment())
-        } else {
-            selectedNavId = savedInstanceState.getInt(KEY_NAV, R.id.nav_home)
-            binding.bottomNav.selectedItemId = selectedNavId
-            setBottomNavVisible(savedInstanceState.getBoolean(KEY_NAV_VISIBLE, true))
+        selectedNavId = savedInstanceState?.getInt(KEY_NAV, R.id.nav_home) ?: R.id.nav_home
+        binding.bottomNav.setContent {
+            MogmoTheme { MogmoNavigation(selectedNavId, ::selectRoot) }
         }
 
-        binding.bottomNav.setOnItemSelectedListener { item ->
-            if (item.itemId == selectedNavId &&
-                binding.bottomNav.visibility == View.VISIBLE &&
-                supportFragmentManager.backStackEntryCount == 0
-            ) {
-                return@setOnItemSelectedListener true
-            }
-            selectedNavId = item.itemId
-            when (item.itemId) {
-                R.id.nav_home -> showRoot(ComposeHomeFragment())
-                R.id.nav_movements -> showRoot(ComposeMovementsFragment())
-                R.id.nav_settings -> showRoot(ComposeSettingsFragment())
-            }
-            true
+        if (savedInstanceState == null) {
+            showRoot(ComposeHomeFragment())
+        } else {
+            setBottomNavVisible(savedInstanceState.getBoolean(KEY_NAV_VISIBLE, true))
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
@@ -190,9 +180,19 @@ class MainActivity : AppCompatActivity() {
         setBottomNavVisible(true)
     }
 
+    private fun selectRoot(id: Int) {
+        if (id == selectedNavId && binding.bottomNav.visibility == View.VISIBLE &&
+            supportFragmentManager.backStackEntryCount == 0) return
+        selectedNavId = id
+        when (id) {
+            R.id.nav_home -> showRoot(ComposeHomeFragment())
+            R.id.nav_movements -> showRoot(ComposeMovementsFragment())
+            R.id.nav_settings -> showRoot(ComposeSettingsFragment())
+        }
+    }
+
     private fun setBottomNavVisible(visible: Boolean) {
         binding.bottomNav.visibility = if (visible) View.VISIBLE else View.GONE
-        binding.bottomDivider.visibility = if (visible) View.VISIBLE else View.GONE
         lastInsets?.let { applyInsets(it) }
     }
 
@@ -210,9 +210,6 @@ class MainActivity : AppCompatActivity() {
 
     fun showHome() {
         selectedNavId = R.id.nav_home
-        if (binding.bottomNav.selectedItemId != R.id.nav_home) {
-            binding.bottomNav.selectedItemId = R.id.nav_home
-        }
         showRoot(ComposeHomeFragment())
     }
 

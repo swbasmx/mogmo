@@ -33,6 +33,8 @@
     <string name="movements">Movements</string>
     <string name="no_movements">No movements yet.</string>
     <string name="no_matching_movements">No movements match your search.</string>
+    <string name="movement_count">%1$d movements</string>
+    <string name="movement_count_one">1 movement</string>
     <string name="movement_load_error">Could not load movements.</string>
     <string name="account_load_error">Could not load the account.</string>
     <string name="movement_action_error">Could not delete the movement.</string>
