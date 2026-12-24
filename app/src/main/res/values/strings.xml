@@ -34,6 +34,7 @@
     <string name="no_movements">Sin movimientos registrados.</string>
     <string name="no_matching_movements">No hay movimientos que coincidan con tu búsqueda.</string>
     <string name="movement_load_error">No se pudieron cargar los movimientos.</string>
+    <string name="account_load_error">No se pudo cargar la cuenta.</string>
     <string name="movement_action_error">No se pudo eliminar el movimiento.</string>
     <string name="retry">Reintentar</string>
     <string name="add_charge">Agregar deuda</string>

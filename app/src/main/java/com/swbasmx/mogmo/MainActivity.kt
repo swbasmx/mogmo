@@ -26,7 +26,7 @@ import com.swbasmx.mogmo.model.Categoria
 import com.swbasmx.mogmo.model.Cuenta
 import com.swbasmx.mogmo.model.CuentaTipo
 import com.swbasmx.mogmo.sync.SyncManager
-import com.swbasmx.mogmo.ui.debt.DebtDetailFragment
+import com.swbasmx.mogmo.ui.debt.ComposeDebtDetailFragment
 import com.swbasmx.mogmo.ui.home.ComposeHomeFragment
 import com.swbasmx.mogmo.ui.dialog.MovementDialog
 import com.swbasmx.mogmo.ui.investment.InvestmentDetailFragment
@@ -226,7 +226,7 @@ class MainActivity : AppCompatActivity() {
 
     fun openAccount(cuenta: Cuenta) {
         val fragment = when (cuenta.tipo) {
-            CuentaTipo.DEUDA -> DebtDetailFragment.newInstance(cuenta.id)
+            CuentaTipo.DEUDA -> ComposeDebtDetailFragment.newInstance(cuenta.id)
             CuentaTipo.INVERSION -> InvestmentDetailFragment.newInstance(cuenta.id)
             CuentaTipo.AHORRO -> SavingsDetailFragment.newInstance(cuenta.id)
         }
