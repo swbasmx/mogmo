@@ -32,6 +32,10 @@
     <string name="add_first">Añadir la primera</string>
     <string name="movements">Movimientos</string>
     <string name="no_movements">Sin movimientos registrados.</string>
+    <string name="no_matching_movements">No hay movimientos que coincidan con tu búsqueda.</string>
+    <string name="movement_load_error">No se pudieron cargar los movimientos.</string>
+    <string name="movement_action_error">No se pudo eliminar el movimiento.</string>
+    <string name="retry">Reintentar</string>
     <string name="add_charge">Agregar deuda</string>
     <string name="add_payment">Registrar pago</string>
     <string name="add_expense">Añadir</string>
@@ -63,7 +67,7 @@
     <string name="in_progress">Ciclo en curso</string>
     <string name="days">días</string>
     <string name="delete_movement">Eliminar movimiento</string>
-    <string name="delete_movement_confirm">¿Eliminar este movimiento? Esta acción no se puede deshacer.</string>
+    <string name="delete_movement_confirm">¿Eliminar este movimiento? Podrás deshacerlo después.</string>
     <string name="delete_account_confirm">¿Eliminar la cuenta y todos sus movimientos?</string>
     <string name="edit_movement">Editar movimiento</string>
     <string name="new_movement">Nuevo movimiento</string>

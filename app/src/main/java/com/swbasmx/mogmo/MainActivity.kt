@@ -31,7 +31,7 @@ import com.swbasmx.mogmo.ui.home.ComposeHomeFragment
 import com.swbasmx.mogmo.ui.dialog.MovementDialog
 import com.swbasmx.mogmo.ui.investment.InvestmentDetailFragment
 import com.swbasmx.mogmo.ui.savings.SavingsDetailFragment
-import com.swbasmx.mogmo.ui.movements.MovementsFragment
+import com.swbasmx.mogmo.ui.movements.ComposeMovementsFragment
 import com.swbasmx.mogmo.ui.settings.ComposeSettingsFragment
 import com.swbasmx.mogmo.util.ThemeManager
 import com.swbasmx.mogmo.widget.SavingsWidgets
@@ -113,7 +113,7 @@ class MainActivity : AppCompatActivity() {
             selectedNavId = item.itemId
             when (item.itemId) {
                 R.id.nav_home -> showRoot(ComposeHomeFragment())
-                R.id.nav_movements -> showRoot(MovementsFragment())
+                R.id.nav_movements -> showRoot(ComposeMovementsFragment())
                 R.id.nav_settings -> showRoot(ComposeSettingsFragment())
             }
             true

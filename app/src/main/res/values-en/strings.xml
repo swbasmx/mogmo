@@ -32,6 +32,10 @@
     <string name="add_first">Add the first one</string>
     <string name="movements">Movements</string>
     <string name="no_movements">No movements yet.</string>
+    <string name="no_matching_movements">No movements match your search.</string>
+    <string name="movement_load_error">Could not load movements.</string>
+    <string name="movement_action_error">Could not delete the movement.</string>
+    <string name="retry">Retry</string>
     <string name="add_charge">Add debt</string>
     <string name="add_payment">Record payment</string>
     <string name="add_expense">Add</string>
@@ -63,7 +67,7 @@
     <string name="in_progress">Current cycle</string>
     <string name="days">days</string>
     <string name="delete_movement">Delete movement</string>
-    <string name="delete_movement_confirm">Delete this movement? This cannot be undone.</string>
+    <string name="delete_movement_confirm">Delete this movement? You can undo it afterwards.</string>
     <string name="delete_account_confirm">Delete the account and all its movements?</string>
     <string name="edit_movement">Edit movement</string>
     <string name="new_movement">New movement</string>
